@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HISTORELA — Libros y juguetes | Librería editorial</title>
+    <meta name="description" content="Una librería dedicada al descubrimiento literario, las novedades editoriales y una cuidada selección de juguetes de madera." />
+    
+    <!-- Open Graph & Social -->
+    <meta property="og:title" content="HISTORELA — Libros y juguetes" />
+    <meta property="og:description" content="Una librería dedicada al descubrimiento literario, las novedades editoriales y una cuidada selección de juguetes de madera." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Cormorant & Merriweather Sans (Strict Brand Manual) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Merriweather+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Brand Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+
+    <!-- A. NAVIGATION BAR -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <!-- Brand Wordmark & Emblem -->
+        <a href="#home" class="brand-mark" aria-label="Inicio de HISTORELA">
+          <div class="brand-text-lockup">
+            <span class="brand-title">HISTORELA</span>
+            <span class="brand-subtitle">LIBROS Y JUGUETES</span>
+          </div>
+        </a>
+
+        <!-- Main Navigation Links -->
+        <nav id="primary-navigation" aria-label="Navegación principal">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Inicio</a></li>
+            <li><a href="#catalog" class="nav-link">Catálogo</a></li>
+            <li><a href="#trending" class="nav-link">Tendencias</a></li>
+            <li><a href="#categories" class="nav-link">Categorías</a></li>
+            <li><a href="#about" class="nav-link">Sobre Nosotros</a></li>
+            <li><a href="#contact" class="nav-link">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <!-- Utility Nav Actions -->
+        <div class="nav-actions">
+          <!-- Search Trigger -->
+          <button class="nav-icon-btn" id="search-toggle-btn" aria-label="Buscar en el catálogo" title="Buscar libros">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <!-- Shopping Bag Trigger -->
+          <button class="nav-icon-btn" id="cart-toggle-btn" aria-label="Ver bolsa de compras" title="Bolsa de compras">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-count-badge" id="cart-badge">1</span>
+          </button>
+
+          <!-- User Login -->
+          <a class="nav-icon-btn" href="./login.html" aria-label="Iniciar sesión" title="Iniciar sesión">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 21a7 7 0 0 1 14 0"></path>
+            </svg>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button class="mobile-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="primary-navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+      <!-- B. HERO SECTION -->
+      <section id="home" class="hero-section">
+        <div class="container hero-editorial-grid">
+          <!-- Left Editorial Copy -->
+          <div class="hero-content">
+            <span class="hero-kicker">HISTORELA · DESDE 2019</span>
+            <h1 class="hero-title">Cada libro abre un <em>mundo nuevo.</em></h1>
+            <p class="hero-description">
+              Descubre historias extraordinarias, explora las novedades y encuentra ese libro que te acompañará. Una selección cuidada de libros y juguetes artesanales que celebra el placer perdurable de la lectura.
+            </p>
+
+            <!-- Animated Call to Actions (Strict Requirement) -->
+            <div class="hero-ctas">
+              <a href="#catalog" class="cta-btn cta-primary">
+                Explorar libros
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              <a href="#new-releases" class="cta-btn cta-secondary">
+                Descubrir novedades
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Quantitative Rigor & Curatorial Highlights -->
+            <div class="hero-stats-strip">
+              <div class="stat-item">
+                <span class="stat-value">1,400+</span>
+                <span class="stat-label">Títulos seleccionados</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Encuadernados en tela y libres de ácido</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">48h</span>
+                <span class="stat-label">Envoltura artesanal para regalo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Dimensional Book Photography Composition -->
+          <div class="hero-visual-frame">
+            <div class="hero-main-photo-card">
+              <img 
+                src="./src/assets/images/hero_reading_world_1794197221546.jpg" 
+                alt="Librería HISTORELA con estanterías de nogal oscuro y cálidas mesas de lectura"
+                loading="eager" 
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            
+            <!-- Layered Editorial Spotlight Badge -->
+            <div class="hero-book-overlay-badge" onclick="window.historela.openProductModal('arch-solitude')">
+              <span class="overlay-edition-tag">Selección destacada</span>
+              <h4 class="overlay-book-title">La arquitectura de la soledad</h4>
+              <p class="overlay-book-author">Clara Vance · Lino con detalles dorados</p>
+              <div style="margin-top: 0.85rem; display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-family: var(--font-h1); font-size: 1.25rem; font-weight: 700; color: var(--color-gold);">$32.00</span>
+                <span style="font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-bone); display: inline-flex; align-items: center; gap: 4px;">
+                  Explorar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. TRENDING BOOKS ("Trending Reads") -->
+      <section id="trending" class="section-spacing">
+        <div class="container">
+          <div class="section-header-block">
+            <div class="section-header-left">
+              <span class="section-kicker">SELECCIÓN DESTACADA</span>
+              <h2 class="section-title">Lecturas <em>en tendencia</em></h2>
+              <p class="section-subtitle">Los libros que cautivan a los lectores y marcan la conversación literaria esta temporada.</p>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" id="trending-prev" aria-label="Libros en tendencia anteriores">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="carousel-btn" id="trending-next" aria-label="Libros en tendencia siguientes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Scroll / Grid Container -->
+          <div class="trending-scroll-container" id="trending-container">
+            <!-- Dynamically Rendered by js/interactions.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- D. LITERARY CATEGORIES -->
+      <section id="categories" class="section-spacing" style="background-color: #F8F2E4;">
+        <div class="container">
+          <div class="section-header-block">
+            <div class="section-header-left">
+              <span class="section-kicker">UNIVERSOS LITERARIOS</span>
+              <h2 class="section-title">Categorías <em>literarias</em></h2>
+              <p class="section-subtitle">Explora relatos cuidadosamente seleccionados y organizados en distintas tradiciones literarias.</p>
+            </div>
+            <a href="#catalog" class="editorial-link" onclick="window.historela.selectCategory('all')">
+              Ver todos los títulos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Category Bento Grid -->
+          <div class="category-cards-grid" id="category-cards">
+            <!-- Dynamically Rendered by js/interactions.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG BROWSER SECTION -->
+      <section id="catalog" class="section-spacing">
+        <div class="container">
+          <div class="section-header-block">
+            <div class="section-header-left">
+              <span class="section-kicker">NUESTRO CATÁLOGO</span>
+              <h2 class="section-title">Explora nuestra <em>colección</em></h2>
+              <p class="section-subtitle">Filtra por categoría y descubre novelas encuadernadas en tela, ensayos de filosofía y objetos de madera.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div class="category-tabs-bar" id="category-tabs">
+            <!-- Dynamically Populated -->
+          </div>
+
+          <!-- Filtered Catalog Grid -->
+          <div class="trending-scroll-container" id="catalog-grid" style="overflow-x: visible; grid-template-columns: repeat(3, 1fr);">
+            <!-- Dynamically Rendered -->
+          </div>
+        </div>
+      </section>
+
+      <!-- E. NEW RELEASES ("Fresh Stories, Just Arrived.") -->
+      <section id="new-releases" class="section-spacing new-releases-section">
+        <div class="container">
+          <div class="section-header-block">
+            <div class="section-header-left">
+              <span class="section-kicker">NOVEDADES DE OCTUBRE Y NOVIEMBRE</span>
+              <h2 class="section-title">Nuevas historias, <em>recién llegadas.</em></h2>
+              <p class="section-subtitle">Libros recién encuadernados en talleres independientes y editoriales universitarias históricas.</p>
+            </div>
+          </div>
+
+          <div class="new-releases-split">
+            <!-- Featured Spotlight Box -->
+            <div class="feature-spotlight-box">
+              <span class="metadata-tag terracotta">Novedad destacada</span>
+              <h3 style="font-family: var(--font-h1); font-size: 2.3rem; margin: 0.6rem 0; color: var(--color-navy); line-height: 1.15;">
+                Meditaciones: diario de un emperador
+              </h3>
+              <div style="font-size: 0.9rem; color: var(--color-turquoise); margin-bottom: 1.25rem;">
+                Marco Aurelio · Traducción restaurada por Clásicos Historela
+              </div>
+              
+              <div class="spotlight-quote">
+                «Contempla la belleza de la vida. Observa las estrellas y mírate correr junto a ellas».
+              </div>
+
+              <p style="font-size: 0.95rem; color: #233b5c; margin-bottom: 1.5rem; line-height: 1.7;">
+                Encuadernada en tela azul marino con cintas doradas, esta edición definitiva da vida a los cuadernos personales del emperador romano estoico. Incluye anotaciones exhaustivas de especialistas en clásicos de Oxford.
+              </p>
+
+              <div class="spotlight-meta-grid">
+                <div class="meta-field">
+                  <span class="meta-field-label">Encuadernación</span>
+                  <span class="meta-field-val">Tela buckram con cantos dorados</span>
+                </div>
+                <div class="meta-field">
+                  <span class="meta-field-label">Precio</span>
+                  <span class="meta-field-val">$34.00</span>
+                </div>
+                <div class="meta-field">
+                  <span class="meta-field-label">Papel</span>
+                  <span class="meta-field-val">120gsm Munken Pure</span>
+                </div>
+                <div class="meta-field">
+                  <span class="meta-field-label">Disponibilidad</span>
+                  <span class="meta-field-val">Disponible (edición limitada)</span>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="cta-btn cta-primary" onclick="window.historela.addToCart('meditations-aurelius')">
+                  Añadir a la bolsa · $34.00
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <button class="cta-btn cta-secondary" onclick="window.historela.openProductModal('meditations-aurelius')">
+                  Ver todos los detalles
+                </button>
+              </div>
+            </div>
+
+            <!-- Large Editorial Image Composition -->
+            <div style="position: relative;">
+              <div style="border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-book); border: 1px solid var(--border-subtle); background-color: #FFFFFF;">
+                <img 
+                  src="./src/assets/images/curated_book_flatlay_1794197237013.jpg" 
+                  alt="Libros abiertos, separador de latón con forma de pluma y taza de cerámica en HISTORELA"
+                  style="width: 100%; height: 500px; object-fit: cover; display: block;" 
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div style="position: absolute; bottom: 24px; right: 24px; background: rgba(0, 37, 100, 0.92); backdrop-filter: blur(8px); color: var(--color-bone); padding: 1rem 1.5rem; border-radius: 2px; border-left: 3px solid var(--color-gold);">
+                <span style="font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); display: block;">Herencia sensorial</span>
+                <span style="font-family: var(--font-h1); font-size: 1.15rem;">Cada libro tiene una historia.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. PERSONALIZED RECOMMENDATIONS ("Let's Find Your Next Favorite Book.") -->
+      <section id="recommendations" class="section-spacing">
+        <div class="container">
+          <div class="quiz-card-wrapper">
+            <div class="quiz-header">
+              <span style="font-family: var(--font-h3); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-gold); display: block; margin-bottom: 0.5rem;">
+                DESCUBRIMIENTO INTERACTIVO
+              </span>
+              <h2>Encuentra tu próxima lectura favorita.</h2>
+              <p>Responde unas preguntas sobre lo que te apetece leer y te recomendaremos el libro ideal para acompañarte.</p>
+            </div>
+
+            <div class="quiz-steps-container">
+              <!-- Question 1: Mood -->
+              <div>
+                <label class="quiz-question-label">1. ¿Qué lectura te acompaña esta noche?</label>
+                <div class="quiz-options-group">
+                  <button class="quiz-option-btn selected" data-group="mood" data-val="contemplative">Tranquila y contemplativa</button>
+                  <button class="quiz-option-btn" data-group="mood" data-val="philosophical">Profunda e intelectual</button>
+                  <button class="quiz-option-btn" data-group="mood" data-val="gripping">Llena de suspenso y atmósfera</button>
+                  <button class="quiz-option-btn" data-group="mood" data-val="uplifting">Cálida y luminosa</button>
+                </div>
+              </div>
+
+              <!-- Question 2: Literary Tradition -->
+              <div>
+                <label class="quiz-question-label">2. ¿Qué género te gustaría explorar?</label>
+                <div class="quiz-options-group">
+                  <button class="quiz-option-btn selected" data-group="genre" data-val="fiction">Ficción literaria</button>
+                  <button class="quiz-option-btn" data-group="genre" data-val="classics">Clásicos antiguos y modernos</button>
+                  <button class="quiz-option-btn" data-group="genre" data-val="history">Historia y ciencias naturales</button>
+                  <button class="quiz-option-btn" data-group="genre" data-val="personal-development">Atención plena y soledad</button>
+                  <button class="quiz-option-btn" data-group="genre" data-val="mystery-thriller">Misterio atmosférico</button>
+                </div>
+              </div>
+
+              <!-- Question 3: Pace -->
+              <div>
+                <label class="quiz-question-label">3. ¿Qué ritmo prefieres?</label>
+                <div class="quiz-options-group">
+                  <button class="quiz-option-btn selected" data-group="pace" data-val="reflective">Lírico y pausado</button>
+                  <button class="quiz-option-btn" data-group="pace" data-val="steady">Constante y envolvente</button>
+                  <button class="quiz-option-btn" data-group="pace" data-val="fast-paced">Ágil y adictivo</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Result Card -->
+            <div class="quiz-result-area" id="quiz-result-box">
+              <!-- Dynamically Computed by js/interactions.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. SOBRE NOSOTROS - LIBRO INTERACTIVO HISTORELA -->
+      <section id="about" class="about-book-section section-spacing" aria-labelledby="about-book-title">
+        <div class="container">
+          <header class="about-book-heading animate-on-scroll">
+            <span class="section-kicker">HISTORELA · DESDE 2019</span>
+            <h2 id="about-book-title" class="section-title">Abre el libro de <em>nuestra historia.</em></h2>
+            <p class="section-subtitle">Pasa las páginas y descubre nuestra historia, nuestro propósito y todo aquello que nos mueve.</p>
+          </header>
+          <div class="about-book-wrapper">
+            <div class="about-book animate-on-scroll" id="about-interactive-book" data-active-page="history">
+              <div class="about-book__floor-shadow" aria-hidden="true"></div>
+              <article class="about-book__page about-book__page--left" aria-label="Portada interior de HISTORELA">
+                <div class="about-book__paper-texture" aria-hidden="true"></div>
+                <div class="about-book__left-content">
+                  <div class="about-book__edition">HISTORELA · EDICIÓN 2019</div>
+                  <figure class="about-book__photo-figure">
+                    <div class="about-book__photo-frame"><img src="./img/fachada.jpeg" alt="Fachada de la librería HISTORELA" class="about-book__photo" loading="lazy" /></div>
+                    <figcaption class="about-book__photo-caption">Donde comenzó nuestra historia <span>Suba · Bogotá</span></figcaption>
+                  </figure>
+                  <div class="about-book__welcome"><span class="about-book__ornament" aria-hidden="true">✦</span><h3>Toda gran historia comienza con una idea.</h3><p>Y la nuestra nació en 2019.</p></div>
+                </div>
+                <span class="about-book__folio about-book__folio--left" aria-hidden="true">HISTORELA</span>
+              </article>
+              <div class="about-book__spine" aria-hidden="true"><span></span></div>
+              <article class="about-book__page about-book__page--right" aria-label="Contenido de Sobre Nosotros">
+                <div class="about-book__paper-texture" aria-hidden="true"></div>
+                <div class="about-book__turning-sheet" id="about-book-turning-sheet" aria-hidden="true"><div class="about-book__turning-front"></div><div class="about-book__turning-back"></div></div>
+                <button type="button" class="about-book__drawer-trigger" id="about-book-drawer-trigger" aria-expanded="false" aria-controls="about-book-drawer"><span class="about-book__drawer-icon">☰</span><span>Capítulos</span></button>
+                <div class="about-book__drawer" id="about-book-drawer" aria-hidden="true">
+                  <div class="about-book__drawer-header"><div><span>ÍNDICE</span><h4>Capítulos</h4></div><button type="button" class="about-book__drawer-close" id="about-book-drawer-close" aria-label="Cerrar capítulos">×</button></div>
+                  <nav class="about-book__chapter-list" aria-label="Capítulos de HISTORELA">
+                    <button type="button" class="about-book__chapter-button is-active" data-book-page="history"><span class="about-book__chapter-number">01</span><span class="about-book__chapter-name">Nuestra historia</span><span>→</span></button>
+                    <button type="button" class="about-book__chapter-button" data-book-page="mission"><span class="about-book__chapter-number">02</span><span class="about-book__chapter-name">Misión y visión</span><span>→</span></button>
+                    <button type="button" class="about-book__chapter-button" data-book-page="purpose"><span class="about-book__chapter-number">03</span><span class="about-book__chapter-name">Nuestro propósito</span><span>→</span></button>
+                    <button type="button" class="about-book__chapter-button" data-book-page="values"><span class="about-book__chapter-number">04</span><span class="about-book__chapter-name">Nuestra esencia</span><span>→</span></button>
+                    <button type="button" class="about-book__chapter-button" data-book-page="next"><span class="about-book__chapter-number">05</span><span class="about-book__chapter-name">Próximo capítulo</span><span>→</span></button>
+                  </nav>
+                </div>
+                <button type="button" class="about-book__drawer-backdrop" id="about-book-drawer-backdrop" aria-label="Cerrar índice" tabindex="-1"></button>
+                <div class="about-book__content">
+                  <section class="about-book__panel is-active" data-book-panel="history" role="tabpanel">
+                    <div class="about-book__chapter-meta"><span>HISTORELA</span><span>01</span></div><h3>Nuestra <em>historia</em></h3>
+                    <p class="about-book__lead">Toda gran historia comienza con una idea, y la nuestra nació en 2019.</p>
+                    <p>HISTORELA nació del sueño de llevar los libros a más personas. Su historia comenzó cuando nuestra fundadora, quien durante años se había dedicado a la venta de libros al por mayor en el centro de la ciudad, decidió dar un nuevo paso: acercar las historias directamente a los lectores.</p>
+                    <p>Junto a su hija menor, comenzó a buscar un lugar donde ese sueño pudiera hacerse realidad. Así llegó a <strong>Suba</strong>, donde nació nuestra librería, un pequeño proyecto familiar que empezó a construirse con dedicación, ilusión y mucho trabajo en equipo.</p>
+                    <p>En sus inicios, HISTORELA tenía una temática inspirada en las cafeterías, pero, como toda buena historia, fue encontrando su propio camino. Con el paso del tiempo, fuimos creciendo, transformándonos y descubriendo nuevas formas de conectar con nuestros clientes.</p>
+                    <p>Hoy somos mucho más que una librería: somos un espacio donde las historias cobran vida, donde cada persona puede encontrar ese libro que estaba buscando, descubrir nuevas aventuras y compartir momentos a través de la lectura, los juegos y la creatividad.</p>
+                    <blockquote class="about-book__quote">Porque en HISTORELA creemos que cada libro tiene una historia por contar, y que cada persona merece encontrar la suya.</blockquote>
+                  </section>
+                  <section class="about-book__panel" data-book-panel="mission" role="tabpanel" hidden>
+                    <div class="about-book__chapter-meta"><span>HISTORELA</span><span>02</span></div><span class="about-book__small-title">NUESTRA MISIÓN</span><h3>Acercar <em>historias.</em></h3>
+                    <p class="about-book__lead">Acercar la lectura, el entretenimiento y la creatividad a las personas.</p><p>A través de una experiencia cercana y accesible, ofrecemos libros, juegos y productos que permitan descubrir nuevas historias, compartir momentos y estimular la imaginación.</p>
+                    <div class="about-book__ornamental-divider"><span></span>✦<span></span></div><span class="about-book__small-title">NUESTRA VISIÓN</span><h4 class="about-book__secondary-heading">Crecer sin perder nuestra esencia.</h4><p>Queremos que HISTORELA sea reconocida como una librería cercana y diferente, capaz de conectar a nuevas generaciones de lectores con historias y experiencias que despierten su curiosidad.</p><div class="about-book__mini-note"><span>✦</span><p>Seguir creciendo sin perder la cercanía de un proyecto familiar y el amor por las historias.</p></div>
+                  </section>
+                  <section class="about-book__panel" data-book-panel="purpose" role="tabpanel" hidden>
+                    <div class="about-book__chapter-meta"><span>HISTORELA</span><span>03</span></div><span class="about-book__small-title">NUESTRO PROPÓSITO</span><h3>¿Por qué <em>existimos?</em></h3>
+                    <div class="about-book__purpose-statement"><span>Para</span><strong>acercar historias a las personas.</strong></div><p>Creemos que los libros pueden acompañarnos, enseñarnos, sorprendernos y transportarnos a otros mundos.</p><p>Por eso queremos hacer de HISTORELA un espacio cercano, en el que descubrir un libro sea también descubrir una nueva posibilidad.</p><div class="about-book__highlight"><span aria-hidden="true">“</span><p>Cada libro tiene una historia por contar y cada persona merece encontrar la suya.</p></div>
+                  </section>
+                  <section class="about-book__panel" data-book-panel="values" role="tabpanel" hidden>
+                    <div class="about-book__chapter-meta"><span>HISTORELA</span><span>04</span></div><span class="about-book__small-title">NUESTRA ESENCIA</span><h3>Lo que <em>nos mueve.</em></h3>
+                    <div class="about-book__values">
+                      <article class="about-book__value"><span>01</span><div><h4>Pasión por las historias</h4><p>Creemos en el poder de una buena historia para despertar emociones, ideas y recuerdos.</p></div></article>
+                      <article class="about-book__value"><span>02</span><div><h4>Cercanía</h4><p>Queremos que cada persona que llegue a HISTORELA se sienta bienvenida.</p></div></article>
+                      <article class="about-book__value"><span>03</span><div><h4>Curiosidad</h4><p>Siempre hay algo nuevo por descubrir, aprender o imaginar.</p></div></article>
+                      <article class="about-book__value"><span>04</span><div><h4>Espíritu familiar</h4><p>Somos un proyecto que nació en familia y queremos conservar esa esencia en nuestra manera de relacionarnos.</p></div></article>
+                      <article class="about-book__value"><span>05</span><div><h4>Evolución</h4><p>Crecemos, aprendemos y nos transformamos sin olvidar de dónde venimos.</p></div></article>
+                    </div>
+                  </section>
+                  <section class="about-book__panel about-book__panel--ending" data-book-panel="next" role="tabpanel" hidden>
+                    <div class="about-book__chapter-meta"><span>HISTORELA</span><span>05</span></div><div class="about-book__ending-content"><span class="about-book__ending-ornament">✦</span><span class="about-book__small-title">PRÓXIMO CAPÍTULO</span><h3>Y nuestra historia <em>continúa...</em></h3><p>HISTORELA comenzó como el sueño de acercar los libros a más personas.</p><p>Hoy ese sueño sigue creciendo con cada lector, con cada libro que encuentra un nuevo hogar y con cada historia que está esperando ser descubierta.</p><strong class="about-book__ending-message">Porque todos tenemos una historia por encontrar.</strong><a href="#catalog" class="cta-btn cta-primary">Descubre nuestros libros</a></div>
+                  </section>
+                </div>
+                <footer class="about-book__navigation"><button type="button" class="about-book__nav-button" id="about-book-previous" disabled>← Anterior</button><button type="button" class="about-book__index-button" id="about-book-index-button"><span>Página</span><strong id="about-book-current">01</strong><span>de 05</span></button><button type="button" class="about-book__nav-button" id="about-book-next">Siguiente →</button></footer>
+                <span class="about-book__folio about-book__folio--right" id="about-book-folio" aria-hidden="true">01</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- I. CONTACT & CONCIERGE -->
+      <section id="contact" class="section-spacing">
+        <div class="container">
+          <div class="section-header-block">
+            <div class="section-header-left">
+              <span class="section-kicker">ATENCIÓN PERSONALIZADA</span>
+              <h2 class="section-title">Conversa con un <em>amante de los libros</em></h2>
+              <p class="section-subtitle">¿Buscas una edición agotada, una selección especial para tu biblioteca o un regalo? Nuestro equipo está aquí para ayudarte.</p>
+            </div>
+          </div>
+
+          <div class="contact-layout" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start;">
+            <!-- Contact Details -->
+            <div class="contact-info-card" style="background-color: var(--color-bone-surface); border: 1px solid var(--border-subtle); padding: 2.5rem; border-radius: 4px;">
+              <h4 style="font-family: var(--font-h1); font-size: 1.5rem; color: var(--color-navy); margin-bottom: 1.25rem;">Nuestra librería</h4>
+              
+              <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.9rem;">
+                <div>
+                  <span class="metadata-tag gold" style="display: block; margin-bottom: 0.25rem;">Dirección</span>
+                  <p style="color: var(--color-navy); font-weight: 500;">42 Rue de l'Arbre Sec, 75001 París, Francia</p>
+                </div>
+                <div>
+                  <span class="metadata-tag gold" style="display: block; margin-bottom: 0.25rem;">Horario de atención</span>
+                  <p style="color: var(--color-navy);">Martes a sábado: 10:00 – 19:30<br>Domingo: 11:00 – 18:00 (lunes cerrado)</p>
+                </div>
+                <div>
+                  <span class="metadata-tag gold" style="display: block; margin-bottom: 0.25rem;">Teléfono y consultas</span>
+                  <p style="color: var(--color-navy);">concierge@historela.com · +33 (0)1 42 68 20 26</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inquiries Form -->
+            <form id="contact-form" class="contact-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div class="contact-form-fields" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <label style="display: block; font-family: var(--font-ui); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-turquoise); margin-bottom: 0.4rem; font-weight: 600;">Tu nombre</label>
+                  <input type="text" required placeholder="Elena Rostova" style="width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border-subtle); background: #FFFFFF; border-radius: 2px; font-family: var(--font-ui); font-size: 0.9rem; outline: none;" />
+                </div>
+                <div>
+                  <label style="display: block; font-family: var(--font-ui); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-turquoise); margin-bottom: 0.4rem; font-weight: 600;">Correo electrónico</label>
+                  <input type="email" required placeholder="elena@atelier.com" style="width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border-subtle); background: #FFFFFF; border-radius: 2px; font-family: var(--font-ui); font-size: 0.9rem; outline: none;" />
+                </div>
+              </div>
+
+              <div>
+                <label style="display: block; font-family: var(--font-ui); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-turquoise); margin-bottom: 0.4rem; font-weight: 600;">Asunto</label>
+                <input type="text" required placeholder="Encuadernación personalizada / recomendación de lectura" style="width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border-subtle); background: #FFFFFF; border-radius: 2px; font-family: var(--font-ui); font-size: 0.9rem; outline: none;" />
+              </div>
+
+              <div>
+                <label style="display: block; font-family: var(--font-ui); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-turquoise); margin-bottom: 0.4rem; font-weight: 600;">Mensaje</label>
+                <textarea rows="4" required placeholder="Cuéntanos qué historia o tema te gustaría descubrir..." style="width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border-subtle); background: #FFFFFF; border-radius: 2px; font-family: var(--font-ui); font-size: 0.9rem; outline: none; resize: vertical;"></textarea>
+              </div>
+
+              <button type="submit" class="cta-btn cta-primary" style="align-self: flex-start;">
+                Enviar mensaje
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top-grid">
+          <!-- Col 1: Brand Info -->
+          <div class="footer-brand-bio">
+            <div class="brand-text-lockup" style="display: inline-flex;">
+              <span class="brand-title" style="color: var(--color-bone);">HISTORELA</span>
+              <span class="brand-subtitle" style="color: var(--color-gold);">LIBROS Y JUGUETES</span>
+            </div>
+            <p>
+              Un espacio independiente dedicado al arte de la página impresa y los juguetes de madera. Cada libro tiene una historia; te ayudamos a encontrar la tuya.
+            </p>
+          </div>
+
+          <!-- Col 2: Navigation Links -->
+          <div>
+            <h5 class="footer-col-title">Catálogo</h5>
+            <ul class="footer-links-list">
+              <li><a href="#catalog" onclick="window.historela.selectCategory('fiction')">Ficción literaria</a></li>
+              <li><a href="#catalog" onclick="window.historela.selectCategory('classics')">Clásicos</a></li>
+              <li><a href="#catalog" onclick="window.historela.selectCategory('history')">Crónicas históricas</a></li>
+              <li><a href="#catalog" onclick="window.historela.selectCategory('personal-development')">Desarrollo personal</a></li>
+              <li><a href="#catalog" onclick="window.historela.selectCategory('education')">Juguetes y juegos</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Experience -->
+          <div>
+            <h5 class="footer-col-title">HISTORELA</h5>
+            <ul class="footer-links-list">
+              <li><a href="#about">Nuestra historia</a></li>
+              <li><a href="#recommendations">Recomendación personalizada</a></li>
+              <li><a href="#contact">Atención personalizada</a></li>
+              <li><a href="#home">Encuadernación artesanal</a></li>
+              <li><a href="#trending">Lecturas recomendadas</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Newsletter -->
+          <div class="newsletter-box">
+            <h5 class="footer-col-title">El boletín de HISTORELA</h5>
+            <p style="font-size: 0.85rem; color: rgba(250, 245, 234, 0.7); line-height: 1.6;">
+              Cada quince días, recibe descubrimientos literarios, próximas ediciones especiales y lecturas para disfrutar con calma.
+            </p>
+            <form class="newsletter-form" id="newsletter-form">
+              <input type="email" required placeholder="Escribe tu correo electrónico" aria-label="Correo electrónico para el boletín literario" />
+              <button type="submit" class="cta-btn cta-gold" style="padding: 0.75rem 1.25rem; font-size: 0.75rem;">
+                Suscribirme
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <div class="footer-bottom-row">
+          <div>
+            © 2026 HISTORELA — LIBROS Y JUGUETES. Todos los derechos reservados.
+          </div>
+          <div style="display: flex; gap: 1.5rem;">
+            <a href="#" style="color: rgba(250,245,234,0.6); text-decoration: none;">Privacidad y conservación</a>
+            <a href="#" style="color: rgba(250,245,234,0.6); text-decoration: none;">Condiciones de compra</a>
+            <a href="#" style="color: rgba(250,245,234,0.6); text-decoration: none;">Envíos y cuidado de libros</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL MODAL (Strict Section G Requirement) -->
+    <div class="modal-backdrop" id="product-modal-backdrop" role="dialog" aria-modal="true" aria-label="Detalles del producto">
+      <div class="modal-dialog" id="product-modal-dialog">
+        <!-- Rendered dynamically by js/interactions.js -->
+      </div>
+    </div>
+
+    <!-- SHOPPING BAG / CART DRAWER (Strict Section A Requirement) -->
+    <div class="cart-drawer-backdrop" id="cart-drawer-backdrop" role="dialog" aria-modal="true" aria-label="Bolsa de compras">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h3 class="cart-title">Tu bolsa de lectura</h3>
+          <button class="nav-icon-btn" id="cart-close-btn" aria-label="Cerrar bolsa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Items Container -->
+        <div class="cart-items-list" id="cart-items-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="cart-footer">
+          <div class="shipping-meter-wrap">
+            <div class="shipping-meter-text" id="shipping-meter-text">Envío exprés gratis en compras superiores a $60.00</div>
+            <div class="shipping-progress-bar">
+              <div class="shipping-progress-fill" id="shipping-meter-fill" style="width: 53%;"></div>
+            </div>
+          </div>
+
+          <div class="cart-subtotal-row">
+            <span class="cart-subtotal-label">Subtotal</span>
+            <span class="cart-subtotal-val" id="cart-subtotal">$32.00</span>
+          </div>
+
+          <button class="cta-btn cta-primary" id="cart-checkout-btn" style="width: 100%;">
+            Finalizar compra
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <div style="font-size: 0.72rem; color: #6a7f96; text-align: center; margin-top: 0.75rem;">
+            Incluye envoltura de regalo y exlibris de cortesía
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE SEARCH MODAL (Strict Section A Requirement) -->
+    <div class="search-modal-backdrop" id="search-backdrop" role="dialog" aria-modal="true" aria-label="Buscar en el catálogo">
+      <div class="search-container">
+        <div class="search-input-row">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-turquoise);">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="search-input" placeholder="Buscar por título, autor o editorial..." aria-label="Campo de búsqueda" />
+          <button class="nav-icon-btn" id="search-close-btn" aria-label="Cerrar búsqueda">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="search-results-list" id="search-results">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-notification" id="toast-notification" role="status" aria-live="polite"></div>
+
+    <!-- MAIN BOOTSTRAP SCRIPT (Vanilla JS ES6+) -->
+    
+    <!-- HISTORELA: libro interactivo autocontenido -->
+    <script data-inline-book-script="true">
+      (() => {
+        function initHistorelaBook() {
+          const book = document.getElementById('about-interactive-book');
+          if (!book || book.dataset.bookInitialized === 'true') return;
+          book.dataset.bookInitialized = 'true';
+
+          const chapters = [...book.querySelectorAll('.about-book__chapter-button')];
+          const panels = [...book.querySelectorAll('.about-book__panel')];
+          const prev = document.getElementById('about-book-previous');
+          const next = document.getElementById('about-book-next');
+          const indexButton = document.getElementById('about-book-index-button');
+          const current = document.getElementById('about-book-current');
+          const folio = document.getElementById('about-book-folio');
+          const trigger = document.getElementById('about-book-drawer-trigger');
+          const drawer = document.getElementById('about-book-drawer');
+          const closeButton = document.getElementById('about-book-drawer-close');
+          const backdrop = document.getElementById('about-book-drawer-backdrop');
+          const sheet = document.getElementById('about-book-turning-sheet');
+          const order = ['history', 'mission', 'purpose', 'values', 'next'];
+          let index = 0;
+          let animating = false;
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+          const openDrawer = () => {
+            book.classList.add('drawer-open');
+            drawer?.setAttribute('aria-hidden', 'false');
+            trigger?.setAttribute('aria-expanded', 'true');
+          };
+
+          const closeDrawer = () => {
+            book.classList.remove('drawer-open');
+            drawer?.setAttribute('aria-hidden', 'true');
+            trigger?.setAttribute('aria-expanded', 'false');
+          };
+
+          function activate(pageName) {
+            panels.forEach(panel => {
+              const active = panel.dataset.bookPanel === pageName;
+              panel.hidden = !active;
+              panel.classList.toggle('is-active', active);
+              panel.setAttribute('aria-hidden', String(!active));
+              if (active) panel.scrollTop = 0;
+            });
+
+            chapters.forEach(button => {
+              const active = button.dataset.bookPage === pageName;
+              button.classList.toggle('is-active', active);
+              button.setAttribute('aria-current', active ? 'page' : 'false');
+            });
+
+            index = order.indexOf(pageName);
+            const page = String(index + 1).padStart(2, '0');
+            if (current) current.textContent = page;
+            if (folio) folio.textContent = page;
+            if (prev) prev.disabled = index === 0;
+            if (next) next.disabled = index === order.length - 1;
+            book.dataset.activePage = pageName;
+          }
+
+          function go(pageName) {
+            const target = order.indexOf(pageName);
+            if (target < 0 || target === index || animating) {
+              closeDrawer();
+              return;
+            }
+
+            closeDrawer();
+            if (reduceMotion.matches || window.innerWidth <= 768) {
+              activate(pageName);
+              return;
+            }
+
+            animating = true;
+            const flipClass = target > index ? 'is-turning-forward' : 'is-turning-backward';
+            book.classList.remove('is-turning-forward', 'is-turning-backward');
+            if (sheet) void sheet.offsetWidth;
+            book.classList.add(flipClass);
+            window.setTimeout(() => activate(pageName), 280);
+            window.setTimeout(() => {
+              book.classList.remove(flipClass);
+              animating = false;
+            }, 640);
+          }
+
+          trigger?.addEventListener('click', () => {
+            book.classList.contains('drawer-open') ? closeDrawer() : openDrawer();
+          });
+          closeButton?.addEventListener('click', closeDrawer);
+          backdrop?.addEventListener('click', closeDrawer);
+          indexButton?.addEventListener('click', openDrawer);
+          chapters.forEach(button => button.addEventListener('click', () => go(button.dataset.bookPage)));
+          prev?.addEventListener('click', () => index > 0 && go(order[index - 1]));
+          next?.addEventListener('click', () => index < order.length - 1 && go(order[index + 1]));
+
+          book.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeDrawer();
+            if (event.key === 'ArrowRight' && !book.classList.contains('drawer-open') && index < order.length - 1) {
+              event.preventDefault();
+              go(order[index + 1]);
+            }
+            if (event.key === 'ArrowLeft' && !book.classList.contains('drawer-open') && index > 0) {
+              event.preventDefault();
+              go(order[index - 1]);
+            }
+          });
+
+          activate(order[0]);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initHistorelaBook, { once: true });
+        } else {
+          initHistorelaBook();
+        }
+      })();
+    </script>
+
+<script type="module" src="./js/main.js"></script>
+  </body>
+</html>

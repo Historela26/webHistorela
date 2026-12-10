@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Inicia sesión en HISTORELA." />
+    <title>Iniciar sesión | HISTORELA</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="login-page">
+    <header class="site-header">
+      <div class="container nav-container login-nav">
+        <a href="./index.html#home" class="brand-mark" aria-label="Volver al inicio de HISTORELA">
+          <div class="brand-text-lockup">
+            <span class="brand-title">HISTORELA</span>
+            <span class="brand-subtitle">LIBROS Y JUGUETES</span>
+          </div>
+        </a>
+        <a class="login-back-link" href="./index.html#home">Volver a la tienda</a>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <section class="login-card" aria-labelledby="login-title">
+        <span class="section-kicker">Libreria Historela </span>
+        <h1 id="login-title">Qué gusto <em>verte.</em></h1>
+        <p class="login-intro">Inicia sesión para continuar con tu experiencia en HISTORELA.</p>
+
+        <form class="login-form" id="login-form">
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required />
+
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required />
+
+          <button class="cta-btn cta-primary login-submit" type="submit">Iniciar sesión</button>
+          <p class="login-notice" id="login-notice" role="status" hidden>
+            El acceso de usuarios aún no está habilitado. La autenticación debe conectarse para poder iniciar sesión.
+          </p>
+        </form>
+
+        <a class="login-home-link" href="./index.html#home">Seguir explorando la librería</a>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById('login-form').addEventListener('submit', event => {
+        event.preventDefault();
+        document.getElementById('login-notice').hidden = false;
+      });
+    </script>
+  </body>
+</html>

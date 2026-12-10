@@ -27,6 +27,7 @@ export const state = {
 
 // DOM Elements cache (populated on init)
 let elements = {};
+let scrollObserver;
 
 /**
  * Initialize interactions
@@ -34,7 +35,6 @@ let elements = {};
 export function initInteractions() {
   cacheElements();
   setupScrollListener();
-  setupIntersectionObserver();
   setupTrendingCarousel();
   setupCategoriesFilter();
   setupQuiz();
@@ -46,6 +46,7 @@ export function initInteractions() {
   renderTrendingBooks();
   renderCategoryCards();
   renderCatalogBooks();
+  setupIntersectionObserver();
   updateCartUI();
   calculateQuizRecommendation();
 }
@@ -97,18 +98,32 @@ function setupScrollListener() {
     }
   }, { passive: true });
 
+  const closeMobileMenu = () => {
+    elements.navLinks?.classList.remove('open');
+    elements.mobileToggle?.classList.remove('active');
+    elements.mobileToggle?.setAttribute('aria-expanded', 'false');
+    elements.mobileToggle?.setAttribute('aria-label', 'Abrir menú de navegación');
+  };
+
   // Mobile menu toggle
   elements.mobileToggle?.addEventListener('click', () => {
-    const isOpen = elements.navLinks?.classList.toggle('open');
+    const isOpen = elements.navLinks?.classList.toggle('open') === true;
     elements.mobileToggle?.classList.toggle('active', isOpen);
+    elements.mobileToggle?.setAttribute('aria-expanded', String(isOpen));
+    elements.mobileToggle?.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
   });
 
   // Close mobile menu when clicking link
   document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      elements.navLinks?.classList.remove('open');
-      elements.mobileToggle?.classList.remove('active');
-    });
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMobileMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1200) closeMobileMenu();
   });
 }
 
@@ -116,24 +131,36 @@ function setupScrollListener() {
  * Intersection Observer for subtle editorial fade entrances
  */
 function setupIntersectionObserver() {
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -40px 0px',
-    threshold: 0.1
-  };
+  const targets = document.querySelectorAll(
+    '.animate-on-scroll, .hero-content, .hero-visual-frame, .section-header-block, ' +
+    '.new-releases-split > *, .quiz-card-wrapper, .contact-layout > *, ' +
+    '.footer-top-grid > *, .book-card, .category-editorial-card'
+  );
+  targets.forEach(target => target.classList.add('animate-on-scroll'));
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-in-active');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    targets.forEach(target => target.classList.add('fade-in-active'));
+    return;
+  }
 
-  document.querySelectorAll('.animate-on-scroll').forEach(el => {
-    observer.observe(el);
+  if (!scrollObserver) {
+    scrollObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in-active');
+          scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.1 });
+  }
+
+  targets.forEach(target => {
+    if (!target.classList.contains('fade-in-active')) scrollObserver.observe(target);
   });
+}
+
+function getScrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 }
 
 /**
@@ -147,7 +174,7 @@ export function renderTrendingBooks() {
   elements.trendingContainer.innerHTML = trendingItems.map(product => `
     <article class="book-card" data-product-id="${product.id}">
       <div class="book-card-image-wrap">
-        <span class="book-card-badge ${product.badge.includes('Trending') ? 'terracotta' : 'gold'}">${product.badge}</span>
+        <span class="book-card-badge ${product.isTrending ? 'terracotta' : 'gold'}">${product.badge}</span>
         <div class="book-cover-mockup" style="background-color: ${product.accentColor};" onclick="window.historela.openProductModal('${product.id}')">
           <img src="${product.image}" alt="${product.title}" loading="lazy" referrerpolicy="no-referrer" />
         </div>
@@ -155,14 +182,14 @@ export function renderTrendingBooks() {
       <div class="book-card-body">
         <span class="book-card-category">${product.categoryName}</span>
         <h4 class="book-card-title" onclick="window.historela.openProductModal('${product.id}')">${product.title}</h4>
-        <div class="book-card-author">By ${product.author}</div>
+        <div class="book-card-author">De ${product.author}</div>
         <div class="book-card-publisher">${product.publisher}</div>
         <div class="book-card-footer">
           <div class="book-card-price-group">
             <span class="book-card-price">$${product.price.toFixed(2)}</span>
             ${product.originalPrice ? `<span class="book-card-original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
           </div>
-          <button class="btn-card-add" title="Add to Bag" onclick="window.historela.addToCart('${product.id}')">
+          <button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -181,13 +208,13 @@ export function renderTrendingBooks() {
 function setupTrendingCarousel() {
   elements.trendingPrevBtn?.addEventListener('click', () => {
     if (elements.trendingContainer) {
-      elements.trendingContainer.scrollBy({ left: -360, behavior: 'smooth' });
+      elements.trendingContainer.scrollBy({ left: -360, behavior: getScrollBehavior() });
     }
   });
 
   elements.trendingNextBtn?.addEventListener('click', () => {
     if (elements.trendingContainer) {
-      elements.trendingContainer.scrollBy({ left: 360, behavior: 'smooth' });
+      elements.trendingContainer.scrollBy({ left: 360, behavior: getScrollBehavior() });
     }
   });
 }
@@ -203,12 +230,12 @@ export function renderCategoryCards() {
   elements.categoryCardsContainer.innerHTML = displayCats.map(cat => `
     <div class="category-editorial-card" onclick="window.historela.selectCategory('${cat.id}')">
       <div>
-        <div class="category-card-count">${cat.count} Curated Editions</div>
+        <div class="category-card-count">${cat.count} títulos seleccionados</div>
         <h3 class="category-card-name">${cat.name}</h3>
         <p class="category-card-desc">${cat.description}</p>
       </div>
       <div class="category-card-arrow">
-        Explore Collection
+        Explorar colección
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="5" y1="12" x2="19" y2="12"></line>
           <polyline points="12 5 19 12 12 19"></polyline>
@@ -216,6 +243,7 @@ export function renderCategoryCards() {
       </div>
     </div>
   `).join('');
+  setupIntersectionObserver();
 }
 
 /**
@@ -249,7 +277,7 @@ export function selectCategory(catId) {
   // Scroll smoothly to catalog section if triggered from category card
   const catalogSection = document.getElementById('catalog');
   if (catalogSection) {
-    catalogSection.scrollIntoView({ behavior: 'smooth' });
+    catalogSection.scrollIntoView({ behavior: getScrollBehavior() });
   }
 }
 
@@ -266,10 +294,10 @@ export function renderCatalogBooks() {
   if (filtered.length === 0) {
     elements.catalogGrid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem;">
-        <h3 style="font-family: var(--font-h1); font-size: 1.8rem; margin-bottom: 0.5rem;">No editions found in this archive.</h3>
-        <p style="color: #64748b;">Please select another category or view all available titles.</p>
+        <h3 style="font-family: var(--font-h1); font-size: 1.8rem; margin-bottom: 0.5rem;">No encontramos ediciones en esta sección.</h3>
+        <p style="color: #64748b;">Elige otra categoría o consulta todos los títulos disponibles.</p>
         <button class="cta-btn cta-secondary" style="margin-top: 1.5rem;" onclick="window.historela.selectCategory('all')">
-          View All Titles
+          Ver todos los títulos
         </button>
       </div>
     `;
@@ -279,7 +307,7 @@ export function renderCatalogBooks() {
   elements.catalogGrid.innerHTML = filtered.map(product => `
     <article class="book-card" data-product-id="${product.id}">
       <div class="book-card-image-wrap">
-        <span class="book-card-badge ${product.badge.includes('Trending') ? 'terracotta' : 'gold'}">${product.badge}</span>
+        <span class="book-card-badge ${product.isTrending ? 'terracotta' : 'gold'}">${product.badge}</span>
         <div class="book-cover-mockup" style="background-color: ${product.accentColor};" onclick="window.historela.openProductModal('${product.id}')">
           <img src="${product.image}" alt="${product.title}" loading="lazy" referrerpolicy="no-referrer" />
         </div>
@@ -287,7 +315,7 @@ export function renderCatalogBooks() {
       <div class="book-card-body">
         <span class="book-card-category">${product.categoryName}</span>
         <h4 class="book-card-title" onclick="window.historela.openProductModal('${product.id}')">${product.title}</h4>
-        <div class="book-card-author">By ${product.author}</div>
+        <div class="book-card-author">De ${product.author}</div>
         <div class="book-card-publisher">${product.publisher}</div>
         <div class="book-card-footer">
           <div class="book-card-price-group">
@@ -296,9 +324,9 @@ export function renderCatalogBooks() {
           </div>
           <div style="display: flex; gap: 0.5rem;">
             <button class="cta-btn cta-secondary" style="padding: 0.5rem 0.85rem; font-size: 0.75rem;" onclick="window.historela.openProductModal('${product.id}')">
-              Details
+              Ver detalles
             </button>
-            <button class="btn-card-add" title="Add to Bag" onclick="window.historela.addToCart('${product.id}')">
+            <button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -310,6 +338,7 @@ export function renderCatalogBooks() {
       </div>
     </article>
   `).join('');
+  setupIntersectionObserver();
 }
 
 /**
@@ -351,23 +380,23 @@ function calculateQuizRecommendation() {
       </div>
       <div>
         <div style="font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold); margin-bottom: 0.35rem;">
-          98% Literary Affinity Match
+          98% de afinidad literaria
         </div>
         <h3 style="font-family: var(--font-h1); font-size: 1.85rem; color: var(--color-bone); line-height: 1.15; margin-bottom: 0.35rem;">
           ${match.title}
         </h3>
         <div style="font-size: 0.85rem; color: rgba(250, 245, 234, 0.75); margin-bottom: 0.85rem;">
-          By ${match.author} · ${match.categoryName}
+          De ${match.author} · ${match.categoryName}
         </div>
         <p style="font-size: 0.9rem; color: rgba(250, 245, 234, 0.9); line-height: 1.6; margin-bottom: 1.25rem;">
           ${match.synopsis}
         </p>
         <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
           <button class="cta-btn cta-gold" onclick="window.historela.addToCart('${match.id}')">
-            Add Edition to Bag · $${match.price.toFixed(2)}
+            Añadir a la bolsa · $${match.price.toFixed(2)}
           </button>
           <button class="cta-btn cta-secondary" style="border-color: rgba(250,245,234,0.4); color: var(--color-bone);" onclick="window.historela.openProductModal('${match.id}')">
-            Read Full Synopsis
+            Leer sinopsis completa
           </button>
         </div>
       </div>
@@ -402,7 +431,7 @@ export function openProductModal(productId) {
   state.modalProduct = product;
 
   elements.productModalDialog.innerHTML = `
-    <button class="modal-close-btn" id="modal-close-btn" onclick="window.historela.closeProductModal()" aria-label="Close modal">
+    <button class="modal-close-btn" id="modal-close-btn" onclick="window.historela.closeProductModal()" aria-label="Cerrar ventana">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -414,19 +443,19 @@ export function openProductModal(productId) {
           <img src="${product.image}" alt="${product.title}" referrerpolicy="no-referrer" />
         </div>
         <div style="font-family: var(--font-ui); font-size: 0.75rem; color: var(--color-turquoise); text-align: center; margin-top: 1rem; letter-spacing: 0.05em;">
-          ${product.badge} · In Stock
+          ${product.badge} · Disponible
         </div>
       </div>
       <div class="modal-info-panel">
         <span class="metadata-tag gold">${product.categoryName}</span>
         <h2 class="modal-title">${product.title}</h2>
-        <div class="modal-author">Written by ${product.author} · Published by ${product.publisher}</div>
+        <div class="modal-author">Por ${product.author} · Editorial: ${product.publisher}</div>
         
         <div class="modal-price-row">
           <span class="modal-price">$${product.price.toFixed(2)}</span>
           ${product.originalPrice ? `<span class="book-card-original-price" style="font-size: 1.1rem;">$${product.originalPrice.toFixed(2)}</span>` : ''}
           <span style="font-size: 0.8rem; color: var(--color-turquoise); font-weight: 500; margin-left: auto;">
-            Complimentary Bookplate with Order
+            Exlibris de cortesía con tu compra
           </span>
         </div>
 
@@ -444,15 +473,15 @@ export function openProductModal(productId) {
             <span class="meta-field-val">${product.specs.isbn}</span>
           </div>
           <div class="meta-field">
-            <span class="meta-field-label">Format</span>
+            <span class="meta-field-label">Formato</span>
             <span class="meta-field-val">${product.specs.format}</span>
           </div>
           <div class="meta-field">
-            <span class="meta-field-label">Language</span>
+            <span class="meta-field-label">Idioma</span>
             <span class="meta-field-val">${product.specs.language}</span>
           </div>
           <div class="meta-field">
-            <span class="meta-field-label">Publication</span>
+            <span class="meta-field-label">Publicado</span>
             <span class="meta-field-val">${product.specs.publishedDate}</span>
           </div>
         </div>
@@ -464,7 +493,7 @@ export function openProductModal(productId) {
             <button onclick="window.historela.adjustModalQuantity(1)">+</button>
           </div>
           <button class="cta-btn cta-primary" style="flex-grow: 1;" onclick="window.historela.addModalProductToCart()">
-            Add to Bag · $${product.price.toFixed(2)}
+            Añadir a la bolsa · $${product.price.toFixed(2)}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
@@ -473,9 +502,9 @@ export function openProductModal(productId) {
         </div>
 
         <div style="font-size: 0.78rem; color: #5a708a; display: flex; align-items: center; gap: 1rem;">
-          <span>✓ Archival acid-free paper</span>
-          <span>✓ Ribbon bookmark included</span>
-          <span>✓ Fast tracked shipping</span>
+          <span>✓ Papel de archivo libre de ácido</span>
+          <span>✓ Incluye separador de cinta</span>
+          <span>✓ Envío rápido con seguimiento</span>
         </div>
       </div>
     </div>
@@ -521,7 +550,7 @@ function setupCartDrawer() {
 
   elements.cartCheckoutBtn?.addEventListener('click', () => {
     if (state.cart.length === 0) return;
-    showToast('Your order #HIST-1048 is confirmed! Preparing gift package.');
+    showToast('¡Tu pedido #HIST-1048 está confirmado! Estamos preparando tu paquete.');
     state.cart = [];
     updateCartUI();
     closeCartDrawer();
@@ -549,7 +578,7 @@ export function addToCart(productId, quantity = 1) {
   }
 
   const product = PRODUCTS.find(p => p.id === productId);
-  showToast(`Added "${product?.title}" to your reading bag`);
+  showToast(`Añadimos «${product?.title}» a tu bolsa de lectura.`);
   updateCartUI();
 }
 
@@ -589,8 +618,8 @@ export function updateCartUI() {
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
-          <p style="font-family: var(--font-h1); font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--color-navy);">Your bag is empty.</p>
-          <p style="font-size: 0.85rem;">Discover new releases and timeless classics.</p>
+          <p style="font-family: var(--font-h1); font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--color-navy);">Tu bolsa está vacía.</p>
+          <p style="font-size: 0.85rem;">Descubre novedades y clásicos inolvidables.</p>
         </div>
       `;
     } else {
@@ -615,7 +644,7 @@ export function updateCartUI() {
                 </div>
               </div>
             </div>
-            <button onclick="window.historela.removeFromCart('${product.id}')" style="color: #94a3b8; padding: 0.5rem;" title="Remove">
+            <button onclick="window.historela.removeFromCart('${product.id}')" style="color: #94a3b8; padding: 0.5rem;" title="Quitar" aria-label="Quitar ${product.title} de la bolsa">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -641,10 +670,10 @@ export function updateCartUI() {
 
   if (elements.cartShippingText) {
     if (subtotal >= threshold) {
-      elements.cartShippingText.innerHTML = `<strong>Free Express Shipping</strong> unlocked!`;
+      elements.cartShippingText.innerHTML = `¡<strong>Envío exprés gratis</strong> desbloqueado!`;
     } else {
       const remaining = threshold - subtotal;
-      elements.cartShippingText.innerHTML = `Add <strong>$${remaining.toFixed(2)}</strong> more for complimentary shipping.`;
+      elements.cartShippingText.innerHTML = `Añade <strong>$${remaining.toFixed(2)}</strong> más para obtener envío gratis.`;
     }
   }
 }
@@ -696,7 +725,7 @@ function handleSearch(query) {
   if (matches.length === 0) {
     elements.searchResults.innerHTML = `
       <div style="padding: 2rem; text-align: center; color: #64748b;">
-        No titles match "${query}". Try searching for an author or literary genre.
+        No encontramos títulos para «${query}». Prueba con un autor o un género literario.
       </div>
     `;
     return;
@@ -737,14 +766,14 @@ function setupForms() {
     e.preventDefault();
     const input = e.target.querySelector('input');
     if (input && input.value) {
-      showToast(`Thank you! Literary dispatches will arrive for ${input.value}`);
+      showToast(`¡Gracias! Recibirás nuestras novedades literarias en ${input.value}.`);
       input.value = '';
     }
   });
 
   document.getElementById('contact-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    showToast('Your message has been sent to our literary concierge.');
+    showToast('Enviamos tu mensaje a nuestro equipo de atención literaria.');
     e.target.reset();
   });
 }
@@ -772,9 +801,8 @@ function initAboutInteractiveBook(){
   let index=0,animating=false;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const openDrawer=()=>{book.classList.add('drawer-open');drawer?.setAttribute('aria-hidden','false');trigger?.setAttribute('aria-expanded','true');setTimeout(()=>chapters.find(b=>b.classList.contains('is-active'))?.focus(),180)};
-  const closeDrawer=()=>{book.classList.remove('drawer-open');drawer?.setAttribute('aria-hidden','true');trigger?.setAttribute('aria-expanded','false')};
+  const closeDrawer=()=>{trigger?.focus();book.classList.remove('drawer-open');drawer?.setAttribute('aria-hidden','true');trigger?.setAttribute('aria-expanded','false')};
   function activate(name){panels.forEach(p=>{const active=p.dataset.bookPanel===name;p.classList.toggle('is-active',active);p.hidden=!active;p.setAttribute('aria-hidden',String(!active));if(active)p.scrollTop=0});chapters.forEach(b=>b.classList.toggle('is-active',b.dataset.bookPage===name));index=order.indexOf(name);book.dataset.activePage=name;const n=String(index+1).padStart(2,'0');if(current)current.textContent=n;if(folio)folio.textContent=n;if(prev)prev.disabled=index===0;if(next)next.disabled=index===order.length-1}
   function change(name){const target=order.indexOf(name);if(target<0||target===index||animating){closeDrawer();return}closeDrawer();if(reduced.matches||window.innerWidth<=768){activate(name);return}animating=true;const cls=target>index?'is-turning-forward':'is-turning-backward';book.classList.remove('is-turning-forward','is-turning-backward');if(sheet)void sheet.offsetWidth;book.classList.add(cls);setTimeout(()=>activate(name),285);setTimeout(()=>{book.classList.remove(cls);animating=false},650)}
   trigger?.addEventListener('click',()=>book.classList.contains('drawer-open')?closeDrawer():openDrawer());close?.addEventListener('click',closeDrawer);backdrop?.addEventListener('click',closeDrawer);indexBtn?.addEventListener('click',openDrawer);chapters.forEach(b=>b.addEventListener('click',()=>change(b.dataset.bookPage)));prev?.addEventListener('click',()=>{if(index>0)change(order[index-1])});next?.addEventListener('click',()=>{if(index<order.length-1)change(order[index+1])});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&book.classList.contains('drawer-open')){closeDrawer();trigger?.focus()}});activate(order[0]);
 }
-
