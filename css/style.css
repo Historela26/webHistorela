@@ -4,7 +4,6 @@
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Merriweather+Sans:wght@300;400;500;600;700&display=swap');
-@import "tailwindcss";
 /* --- Brand Identity System --- */
 :root {
   /* Official Color Palette */
@@ -3668,5 +3667,9 @@ section[id] {
 @media (max-width: 768px) {
   .login-nav {
     height: 70px;
+  }
+
+  .login-main {
+    padding: 6rem 1rem 2rem;
   }
 }
