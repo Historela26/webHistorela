@@ -145,12 +145,12 @@
             </div>
             
             <!-- Layered Editorial Spotlight Badge -->
-            <div class="hero-book-overlay-badge" onclick="window.historela.openProductModal('arch-solitude')">
+            <div class="hero-book-overlay-badge" onclick="window.historela.openProductModal('mariela-01')">
               <span class="overlay-edition-tag">Selección destacada</span>
-              <h4 class="overlay-book-title">La arquitectura de la soledad</h4>
-              <p class="overlay-book-author">Clara Vance · Lino con detalles dorados</p>
+              <h4 class="overlay-book-title">Orgullo y prejuicio</h4>
+              <p class="overlay-book-author">Jane Austen · Edición de colección</p>
               <div style="margin-top: 0.85rem; display: flex; align-items: center; justify-content: space-between;">
-                <span style="font-family: var(--font-h1); font-size: 1.25rem; font-weight: 700; color: var(--color-gold);">$32.00</span>
+                <span style="font-family: var(--font-h1); font-size: 1.25rem; font-weight: 700; color: var(--color-gold);">$23.400 COP</span>
                 <span style="font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-bone); display: inline-flex; align-items: center; gap: 4px;">
                   Explorar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </span>
@@ -226,9 +226,18 @@
             </div>
           </div>
 
-          <!-- Interactive Category Filter Tabs -->
-          <div class="category-tabs-bar" id="category-tabs">
-            <!-- Dynamically Populated -->
+          <!-- Catalog Search and Category Filters -->
+          <div class="catalog-filter-controls">
+            <label class="catalog-search-field" for="catalog-search-input">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+              <input id="catalog-search-input" type="search" placeholder="Buscar por nombre del libro..." autocomplete="off" />
+            </label>
+            <div class="category-tabs-bar" id="category-tabs">
+              <!-- Dynamically Populated -->
+            </div>
           </div>
 
           <!-- Filtered Catalog Grid -->
@@ -254,10 +263,10 @@
             <div class="feature-spotlight-box">
               <span class="metadata-tag terracotta">Novedad destacada</span>
               <h3 style="font-family: var(--font-h1); font-size: 2.3rem; margin: 0.6rem 0; color: var(--color-navy); line-height: 1.15;">
-                Meditaciones: diario de un emperador
+                Meditaciones
               </h3>
               <div style="font-size: 0.9rem; color: var(--color-turquoise); margin-bottom: 1.25rem;">
-                Marco Aurelio · Traducción restaurada por Clásicos Historela
+                Marco Aurelio · Filosofía estoica
               </div>
               
               <div class="spotlight-quote">
@@ -265,37 +274,37 @@
               </div>
 
               <p style="font-size: 0.95rem; color: #233b5c; margin-bottom: 1.5rem; line-height: 1.7;">
-                Encuadernada en tela azul marino con cintas doradas, esta edición definitiva da vida a los cuadernos personales del emperador romano estoico. Incluye anotaciones exhaustivas de especialistas en clásicos de Oxford.
+                Una selección de reflexiones del emperador romano Marco Aurelio sobre la virtud, el deber y la serenidad. La portada corresponde a una edición seleccionada por HISTORELA.
               </p>
 
               <div class="spotlight-meta-grid">
                 <div class="meta-field">
                   <span class="meta-field-label">Encuadernación</span>
-                  <span class="meta-field-val">Tela buckram con cantos dorados</span>
+                  <span class="meta-field-val">Edición mostrada en la portada</span>
                 </div>
                 <div class="meta-field">
                   <span class="meta-field-label">Precio</span>
-                  <span class="meta-field-val">$34.00</span>
+                  <span class="meta-field-val">$14.000 COP</span>
                 </div>
                 <div class="meta-field">
                   <span class="meta-field-label">Papel</span>
-                  <span class="meta-field-val">120gsm Munken Pure</span>
+                  <span class="meta-field-val">Marco Aurelio</span>
                 </div>
                 <div class="meta-field">
                   <span class="meta-field-label">Disponibilidad</span>
-                  <span class="meta-field-val">Disponible (edición limitada)</span>
+                  <span class="meta-field-val">Consultar disponibilidad</span>
                 </div>
               </div>
 
               <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <button class="cta-btn cta-primary" onclick="window.historela.addToCart('meditations-aurelius')">
-                  Añadir a la bolsa · $34.00
+                <button class="cta-btn cta-primary" onclick="window.historela.addToCart('mariela-16')">
+                  Añadir a la bolsa · $14.000 COP
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
-                <button class="cta-btn cta-secondary" onclick="window.historela.openProductModal('meditations-aurelius')">
+                <button class="cta-btn cta-secondary" onclick="window.historela.openProductModal('mariela-16')">
                   Ver todos los detalles
                 </button>
               </div>
@@ -305,8 +314,8 @@
             <div style="position: relative;">
               <div style="border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-book); border: 1px solid var(--border-subtle); background-color: #FFFFFF;">
                 <img 
-                  src="./src/assets/images/curated_book_flatlay_1794197237013.jpg" 
-                  alt="Libros abiertos, separador de latón con forma de pluma y taza de cerámica en HISTORELA"
+                  src="./src/assets/images/portadas-mariela/portada-16.jpg" 
+                  alt="Portada del libro Meditaciones de Marco Aurelio"
                   style="width: 100%; height: 500px; object-fit: cover; display: block;" 
                   referrerpolicy="no-referrer"
                 />
@@ -547,7 +556,7 @@
               <li><a href="#catalog" onclick="window.historela.selectCategory('classics')">Clásicos</a></li>
               <li><a href="#catalog" onclick="window.historela.selectCategory('history')">Crónicas históricas</a></li>
               <li><a href="#catalog" onclick="window.historela.selectCategory('personal-development')">Desarrollo personal</a></li>
-              <li><a href="#catalog" onclick="window.historela.selectCategory('education')">Juguetes y juegos</a></li>
+              <li><a href="#catalog" onclick="window.historela.selectCategory('childrens-books')">Libros infantiles</a></li>
             </ul>
           </div>
 
@@ -620,7 +629,7 @@
         <!-- Cart Footer -->
         <div class="cart-footer">
           <div class="shipping-meter-wrap">
-            <div class="shipping-meter-text" id="shipping-meter-text">Envío exprés gratis en compras superiores a $60.00</div>
+            <div class="shipping-meter-text" id="shipping-meter-text">Envío exprés gratis en compras superiores a $100.000 COP</div>
             <div class="shipping-progress-bar">
               <div class="shipping-progress-fill" id="shipping-meter-fill" style="width: 53%;"></div>
             </div>
@@ -628,15 +637,15 @@
 
           <div class="cart-subtotal-row">
             <span class="cart-subtotal-label">Subtotal</span>
-            <span class="cart-subtotal-val" id="cart-subtotal">$32.00</span>
+            <span class="cart-subtotal-val" id="cart-subtotal">$23.400 COP</span>
           </div>
 
-          <button class="cta-btn cta-primary" id="cart-checkout-btn" style="width: 100%;">
-            Finalizar compra
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
+          <button class="cta-btn cta-whatsapp" id="cart-checkout-btn" type="button" style="width: 100%;">
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.2L4 20l1.1-3.6a8.3 8.3 0 1 1 15.1-4.7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M8.6 8.4c.2-.4.4-.5.7-.5h.4c.2 0 .3.1.4.4l.6 1.4c.1.2.1.4-.1.6l-.5.5c-.1.1-.1.3 0 .5.6 1 1.4 1.7 2.4 2.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.2.3.4 0 .3-.2.9-.5 1.2-.4.4-1 .6-1.6.5-1-.1-2.1-.7-3.2-1.7-1.2-1.1-2-2.4-2.1-3.4-.1-.5 0-1.1.3-1.5Z" fill="currentColor"></path>
             </svg>
+            <span>Continuar por WhatsApp</span>
           </button>
           <div style="font-size: 0.72rem; color: #6a7f96; text-align: center; margin-top: 0.75rem;">
             Incluye envoltura de regalo y exlibris de cortesía

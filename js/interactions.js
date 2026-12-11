@@ -5,11 +5,18 @@
 
 import { PRODUCTS, CATEGORIES, BRAND_VALUES } from './products.js';
 
+const WHATSAPP_PHONE = '573223610372';
+const formatCOP = value => new Intl.NumberFormat('es-CO', {
+  style: 'currency',
+  currency: 'COP',
+  maximumFractionDigits: 0
+}).format(value);
+
 // Application State
 export const state = {
   cart: [
     {
-      productId: 'arch-solitude',
+      productId: 'mariela-01',
       quantity: 1
     }
   ],
@@ -21,6 +28,7 @@ export const state = {
     format: 'hardcover'
   },
   modalProduct: null,
+  catalogSearchQuery: '',
   isCartOpen: false,
   isSearchOpen: false
 };
@@ -43,6 +51,7 @@ export function initInteractions() {
   setupSearch();
   setupForms();
   initAboutInteractiveBook();
+  setupBookParallax();
   renderTrendingBooks();
   renderCategoryCards();
   renderCatalogBooks();
@@ -63,6 +72,7 @@ function cacheElements() {
     trendingPrevBtn: document.getElementById('trending-prev'),
     trendingNextBtn: document.getElementById('trending-next'),
     categoryTabsContainer: document.getElementById('category-tabs'),
+    catalogSearchInput: document.getElementById('catalog-search-input'),
     categoryCardsContainer: document.getElementById('category-cards'),
     catalogGrid: document.getElementById('catalog-grid'),
     cartBtn: document.getElementById('cart-toggle-btn'),
@@ -84,6 +94,11 @@ function cacheElements() {
     productModalCloseBtn: document.getElementById('modal-close-btn'),
     toast: document.getElementById('toast-notification')
   };
+}
+
+function openWhatsAppChat(message) {
+  const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 /**
@@ -163,6 +178,33 @@ function getScrollBehavior() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 }
 
+function setupBookParallax() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+
+    const cover = event.target.closest('[data-book-parallax]');
+    if (!cover) return;
+
+    const bounds = cover.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+    cover.style.setProperty('--book-tilt-x', `${-vertical * 8}deg`);
+    cover.style.setProperty('--book-tilt-y', `${horizontal * 10}deg`);
+  }, { passive: true });
+
+  document.addEventListener('pointerout', event => {
+    if (!(event.target instanceof Element)) return;
+
+    const cover = event.target.closest('[data-book-parallax]');
+    if (cover && !cover.contains(event.relatedTarget)) {
+      cover.style.setProperty('--book-tilt-x', '0deg');
+      cover.style.setProperty('--book-tilt-y', '0deg');
+    }
+  });
+}
+
 /**
  * Render Trending Books in horizontal scroll carousel
  */
@@ -175,7 +217,7 @@ export function renderTrendingBooks() {
     <article class="book-card" data-product-id="${product.id}">
       <div class="book-card-image-wrap">
         <span class="book-card-badge ${product.isTrending ? 'terracotta' : 'gold'}">${product.badge}</span>
-        <div class="book-cover-mockup" style="background-color: ${product.accentColor};" onclick="window.historela.openProductModal('${product.id}')">
+        <div class="book-cover-mockup" data-book-parallax style="background-color: ${product.accentColor};" onclick="window.historela.openProductModal('${product.id}')">
           <img src="${product.image}" alt="${product.title}" loading="lazy" referrerpolicy="no-referrer" />
         </div>
       </div>
@@ -183,19 +225,18 @@ export function renderTrendingBooks() {
         <span class="book-card-category">${product.categoryName}</span>
         <h4 class="book-card-title" onclick="window.historela.openProductModal('${product.id}')">${product.title}</h4>
         <div class="book-card-author">De ${product.author}</div>
-        <div class="book-card-publisher">${product.publisher}</div>
         <div class="book-card-footer">
           <div class="book-card-price-group">
-            <span class="book-card-price">$${product.price.toFixed(2)}</span>
-            ${product.originalPrice ? `<span class="book-card-original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+            <span class="book-card-price">${product.price === null ? 'Consultar' : formatCOP(product.price)}</span>
+            ${product.originalPrice ? `<span class="book-card-original-price">${formatCOP(product.originalPrice)}</span>` : ''}
           </div>
-          <button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
+          ${product.price === null ? '' : `<button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
-          </button>
+          </button>`}
         </div>
       </div>
     </article>
@@ -225,7 +266,7 @@ function setupTrendingCarousel() {
 export function renderCategoryCards() {
   if (!elements.categoryCardsContainer) return;
 
-  const displayCats = CATEGORIES.filter(c => c.id !== 'all').slice(0, 6);
+  const displayCats = CATEGORIES.filter(c => c.id !== 'all' && c.count > 0).slice(0, 6);
 
   elements.categoryCardsContainer.innerHTML = displayCats.map(cat => `
     <div class="category-editorial-card" onclick="window.historela.selectCategory('${cat.id}')">
@@ -252,7 +293,7 @@ export function renderCategoryCards() {
 function setupCategoriesFilter() {
   if (!elements.categoryTabsContainer) return;
 
-  elements.categoryTabsContainer.innerHTML = CATEGORIES.map(cat => `
+  elements.categoryTabsContainer.innerHTML = CATEGORIES.filter(cat => cat.id === 'all' || cat.count > 0).map(cat => `
     <button class="category-tab-btn ${cat.id === state.selectedCategory ? 'active' : ''}" data-cat-id="${cat.id}">
       ${cat.name} (${cat.count})
     </button>
@@ -264,6 +305,11 @@ function setupCategoriesFilter() {
       const catId = btn.getAttribute('data-cat-id');
       selectCategory(catId);
     }
+  });
+
+  elements.catalogSearchInput?.addEventListener('input', (e) => {
+    state.catalogSearchQuery = e.target.value.trim().toLowerCase();
+    renderCatalogBooks();
   });
 }
 
@@ -287,9 +333,16 @@ export function selectCategory(catId) {
 export function renderCatalogBooks() {
   if (!elements.catalogGrid) return;
 
-  const filtered = state.selectedCategory === 'all'
+  let filtered = state.selectedCategory === 'all'
     ? PRODUCTS
     : PRODUCTS.filter(p => p.category === state.selectedCategory);
+
+  if (state.catalogSearchQuery) {
+    filtered = filtered.filter(product =>
+      product.title.toLowerCase().includes(state.catalogSearchQuery) ||
+      product.author.toLowerCase().includes(state.catalogSearchQuery)
+    );
+  }
 
   if (filtered.length === 0) {
     elements.catalogGrid.innerHTML = `
@@ -308,7 +361,7 @@ export function renderCatalogBooks() {
     <article class="book-card" data-product-id="${product.id}">
       <div class="book-card-image-wrap">
         <span class="book-card-badge ${product.isTrending ? 'terracotta' : 'gold'}">${product.badge}</span>
-        <div class="book-cover-mockup" style="background-color: ${product.accentColor};" onclick="window.historela.openProductModal('${product.id}')">
+        <div class="book-cover-mockup" data-book-parallax style="background-color: ${product.accentColor};" onclick="window.historela.openProductModal('${product.id}')">
           <img src="${product.image}" alt="${product.title}" loading="lazy" referrerpolicy="no-referrer" />
         </div>
       </div>
@@ -316,23 +369,22 @@ export function renderCatalogBooks() {
         <span class="book-card-category">${product.categoryName}</span>
         <h4 class="book-card-title" onclick="window.historela.openProductModal('${product.id}')">${product.title}</h4>
         <div class="book-card-author">De ${product.author}</div>
-        <div class="book-card-publisher">${product.publisher}</div>
         <div class="book-card-footer">
           <div class="book-card-price-group">
-            <span class="book-card-price">$${product.price.toFixed(2)}</span>
-            ${product.originalPrice ? `<span class="book-card-original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+            <span class="book-card-price">${product.price === null ? 'Consultar' : formatCOP(product.price)}</span>
+            ${product.originalPrice ? `<span class="book-card-original-price">${formatCOP(product.originalPrice)}</span>` : ''}
           </div>
           <div style="display: flex; gap: 0.5rem;">
             <button class="cta-btn cta-secondary" style="padding: 0.5rem 0.85rem; font-size: 0.75rem;" onclick="window.historela.openProductModal('${product.id}')">
               Ver detalles
             </button>
-            <button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
+            ${product.price === null ? '' : `<button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <path d="M16 10a4 4 0 0 1-8 0"></path>
               </svg>
-            </button>
+            </button>`}
           </div>
         </div>
       </div>
@@ -375,7 +427,7 @@ function calculateQuizRecommendation() {
 
   resultBox.innerHTML = `
     <div class="recommendation-match-card">
-      <div class="book-cover-mockup" style="background-color: ${match.accentColor}; width: 140px; height: 200px; margin: 0 auto;" onclick="window.historela.openProductModal('${match.id}')">
+      <div class="book-cover-mockup" data-book-parallax style="background-color: ${match.accentColor}; width: 140px; height: 200px; margin: 0 auto;" onclick="window.historela.openProductModal('${match.id}')">
         <img src="${match.image}" alt="${match.title}" referrerpolicy="no-referrer" />
       </div>
       <div>
@@ -389,14 +441,12 @@ function calculateQuizRecommendation() {
           De ${match.author} · ${match.categoryName}
         </div>
         <p style="font-size: 0.9rem; color: rgba(250, 245, 234, 0.9); line-height: 1.6; margin-bottom: 1.25rem;">
-          ${match.synopsis}
+          ${match.synopsis || `Portada seleccionada de ${match.author}. Consulta los detalles de esta edición en HISTORELA.`}
         </p>
         <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-          <button class="cta-btn cta-gold" onclick="window.historela.addToCart('${match.id}')">
-            Añadir a la bolsa · $${match.price.toFixed(2)}
-          </button>
+          ${match.price === null ? '<span>Consultar precio en tienda</span>' : `<button class="cta-btn cta-gold" onclick="window.historela.addToCart('${match.id}')">Añadir a la bolsa · ${formatCOP(match.price)}</button>`}
           <button class="cta-btn cta-secondary" style="border-color: rgba(250,245,234,0.4); color: var(--color-bone);" onclick="window.historela.openProductModal('${match.id}')">
-            Leer sinopsis completa
+            Ver portada
           </button>
         </div>
       </div>
@@ -429,6 +479,41 @@ export function openProductModal(productId) {
   if (!product || !elements.productModalDialog) return;
 
   state.modalProduct = product;
+  const isPriced = typeof product.price === 'number';
+  const priceLabel = isPriced ? formatCOP(product.price) : 'Consultar en tienda';
+  const originalPrice = product.originalPrice
+    ? `<span class="book-card-original-price" style="font-size: 1.1rem;">${formatCOP(product.originalPrice)}</span>`
+    : '';
+  const details = product.synopsis
+    || 'Una invitación a descubrir esta obra y las ideas que la hacen perdurar.';
+  const quote = product.quote
+    ? `<blockquote class="modal-book-quote">${product.quote}</blockquote>`
+    : '';
+  const specs = product.specs
+    ? `<div class="modal-specs-table">
+        ${Object.entries(product.specs).filter(([, value]) => value).map(([label, value]) => `
+          <div class="meta-field">
+            <span class="meta-field-label">${label}</span>
+            <span class="meta-field-val">${value}</span>
+          </div>
+        `).join('')}
+      </div>`
+    : '';
+  const purchaseControls = `<div class="modal-quantity-row">
+        <div class="quantity-stepper">
+          <button onclick="window.historela.adjustModalQuantity(-1)" aria-label="Reducir cantidad">−</button>
+          <span id="modal-qty">1</span>
+          <button onclick="window.historela.adjustModalQuantity(1)" aria-label="Aumentar cantidad">+</button>
+        </div>
+        <button class="cta-btn cta-primary" type="button" style="flex-grow: 1;" onclick="window.historela.addModalProductToCart()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Agregar a la bolsa</span>
+        </button>
+      </div>`;
 
   elements.productModalDialog.innerHTML = `
     <button class="modal-close-btn" id="modal-close-btn" onclick="window.historela.closeProductModal()" aria-label="Cerrar ventana">
@@ -439,73 +524,26 @@ export function openProductModal(productId) {
     </button>
     <div class="modal-content-grid">
       <div class="modal-gallery">
-        <div class="modal-cover-frame" style="background-color: ${product.accentColor};">
+        <div class="modal-cover-frame" data-book-parallax style="background-color: ${product.accentColor};">
           <img src="${product.image}" alt="${product.title}" referrerpolicy="no-referrer" />
-        </div>
-        <div style="font-family: var(--font-ui); font-size: 0.75rem; color: var(--color-turquoise); text-align: center; margin-top: 1rem; letter-spacing: 0.05em;">
-          ${product.badge} · Disponible
         </div>
       </div>
       <div class="modal-info-panel">
         <span class="metadata-tag gold">${product.categoryName}</span>
         <h2 class="modal-title">${product.title}</h2>
-        <div class="modal-author">Por ${product.author} · Editorial: ${product.publisher}</div>
+        <div class="modal-author">Por ${product.author}</div>
         
         <div class="modal-price-row">
-          <span class="modal-price">$${product.price.toFixed(2)}</span>
-          ${product.originalPrice ? `<span class="book-card-original-price" style="font-size: 1.1rem;">$${product.originalPrice.toFixed(2)}</span>` : ''}
-          <span style="font-size: 0.8rem; color: var(--color-turquoise); font-weight: 500; margin-left: auto;">
-            Exlibris de cortesía con tu compra
-          </span>
+          <span class="modal-price">${priceLabel}</span>
+          ${originalPrice}
         </div>
 
-        <p style="font-size: 0.95rem; line-height: 1.7; color: #1e3557; margin-bottom: 1.25rem;">
-          ${product.synopsis}
-        </p>
+        <p class="modal-book-description">${details}</p>
+        ${quote}
+        ${specs}
+        ${purchaseControls}
 
-        <div style="font-family: var(--font-h2); font-style: italic; font-size: 1.1rem; color: var(--color-turquoise); padding-left: 1rem; border-left: 2px solid var(--color-gold); margin-bottom: 1.5rem;">
-          ${product.quote}
-        </div>
-
-        <div class="modal-specs-table">
-          <div class="meta-field">
-            <span class="meta-field-label">ISBN-13</span>
-            <span class="meta-field-val">${product.specs.isbn}</span>
-          </div>
-          <div class="meta-field">
-            <span class="meta-field-label">Formato</span>
-            <span class="meta-field-val">${product.specs.format}</span>
-          </div>
-          <div class="meta-field">
-            <span class="meta-field-label">Idioma</span>
-            <span class="meta-field-val">${product.specs.language}</span>
-          </div>
-          <div class="meta-field">
-            <span class="meta-field-label">Publicado</span>
-            <span class="meta-field-val">${product.specs.publishedDate}</span>
-          </div>
-        </div>
-
-        <div class="modal-quantity-row">
-          <div class="quantity-stepper">
-            <button onclick="window.historela.adjustModalQuantity(-1)">−</button>
-            <span id="modal-qty">1</span>
-            <button onclick="window.historela.adjustModalQuantity(1)">+</button>
-          </div>
-          <button class="cta-btn cta-primary" style="flex-grow: 1;" onclick="window.historela.addModalProductToCart()">
-            Añadir a la bolsa · $${product.price.toFixed(2)}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-        </div>
-
-        <div style="font-size: 0.78rem; color: #5a708a; display: flex; align-items: center; gap: 1rem;">
-          <span>✓ Papel de archivo libre de ácido</span>
-          <span>✓ Incluye separador de cinta</span>
-          <span>✓ Envío rápido con seguimiento</span>
-        </div>
+        <div class="modal-shipping-note">Envío gratis a partir de ${formatCOP(100000)}</div>
       </div>
     </div>
   `;
@@ -523,10 +561,13 @@ export function adjustModalQuantity(delta) {
 }
 
 export function addModalProductToCart() {
-  if (!state.modalProduct) return;
+  if (!state.modalProduct) {
+    showToast('No se pudo identificar el libro seleccionado.');
+    return;
+  }
   const qtyEl = document.getElementById('modal-qty');
-  const qty = parseInt(qtyEl?.textContent, 10) || 1;
-  addToCart(state.modalProduct.id, qty);
+  const quantity = Math.max(1, parseInt(qtyEl?.textContent ?? '1', 10) || 1);
+  addToCart(state.modalProduct.id, quantity);
   closeProductModal();
   openCartDrawer();
 }
@@ -548,13 +589,41 @@ function setupCartDrawer() {
     }
   });
 
-  elements.cartCheckoutBtn?.addEventListener('click', () => {
-    if (state.cart.length === 0) return;
-    showToast('¡Tu pedido #HIST-1048 está confirmado! Estamos preparando tu paquete.');
-    state.cart = [];
-    updateCartUI();
-    closeCartDrawer();
+  elements.cartCheckoutBtn?.addEventListener('click', continueCartPurchaseViaWhatsApp);
+}
+
+export function continueCartPurchaseViaWhatsApp() {
+  if (state.cart.length === 0) {
+    showToast('Añade libros a tu bolsa antes de continuar.');
+    return;
+  }
+
+  const cartDetails = state.cart.map(item => {
+    const product = PRODUCTS.find(candidate => candidate.id === item.productId);
+    if (!product) return null;
+
+    return {
+      quantity: item.quantity,
+      product
+    };
   });
+
+  if (cartDetails.some(item => item === null)) {
+    showToast('No pudimos preparar el pedido. Revisa los libros de tu bolsa.');
+    return;
+  }
+
+  const lines = [
+    'Hola, me gustaría realizar mi compra con estos productos:',
+    '',
+    ...cartDetails.map(({ product, quantity }) =>
+      `- ${product.title} (cantidad: ${quantity}) — ${formatCOP(product.price * quantity)}`
+    ),
+    '',
+    `Subtotal: ${formatCOP(cartDetails.reduce((total, { product, quantity }) => total + (product.price * quantity), 0))}`
+  ];
+
+  openWhatsAppChat(lines.join('\n'));
 }
 
 export function openCartDrawer() {
@@ -570,6 +639,12 @@ export function closeCartDrawer() {
 }
 
 export function addToCart(productId, quantity = 1) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) {
+    showToast('No encontramos este libro en el catálogo.');
+    return;
+  }
+
   const existing = state.cart.find(item => item.productId === productId);
   if (existing) {
     existing.quantity += quantity;
@@ -577,7 +652,6 @@ export function addToCart(productId, quantity = 1) {
     state.cart.push({ productId, quantity });
   }
 
-  const product = PRODUCTS.find(p => p.id === productId);
   showToast(`Añadimos «${product?.title}» a tu bolsa de lectura.`);
   updateCartUI();
 }
@@ -608,6 +682,7 @@ export function updateCartUI() {
   }
 
   let subtotal = 0;
+  let hasUnpricedItems = false;
 
   if (elements.cartItemsList) {
     if (state.cart.length === 0) {
@@ -626,8 +701,13 @@ export function updateCartUI() {
       elements.cartItemsList.innerHTML = state.cart.map(item => {
         const product = PRODUCTS.find(p => p.id === item.productId);
         if (!product) return '';
-        const itemTotal = product.price * item.quantity;
-        subtotal += itemTotal;
+        const hasPrice = typeof product.price === 'number';
+        const itemTotal = hasPrice ? product.price * item.quantity : null;
+        if (hasPrice) {
+          subtotal += itemTotal;
+        } else {
+          hasUnpricedItems = true;
+        }
 
         return `
           <div class="cart-item">
@@ -635,7 +715,7 @@ export function updateCartUI() {
             <div>
               <h5 class="cart-item-title">${product.title}</h5>
               <div class="cart-item-author">${product.author}</div>
-              <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+              <div class="cart-item-price">${hasPrice ? formatCOP(itemTotal) : 'Consultar'}</div>
               <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
                 <div class="quantity-stepper" style="transform: scale(0.85); transform-origin: left center;">
                   <button onclick="window.historela.updateCartQuantity('${product.id}', -1)">−</button>
@@ -657,23 +737,25 @@ export function updateCartUI() {
   }
 
   if (elements.cartSubtotal) {
-    elements.cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+    elements.cartSubtotal.textContent = hasUnpricedItems ? 'Por consultar' : formatCOP(subtotal);
   }
 
-  // Free shipping meter (Threshold: $60)
-  const threshold = 60;
-  const progress = Math.min(100, (subtotal / threshold) * 100);
+  // Free shipping meter (Threshold: COP 100.000)
+  const threshold = 100000;
+  const progress = hasUnpricedItems ? 0 : Math.min(100, (subtotal / threshold) * 100);
 
   if (elements.cartShippingMeter) {
     elements.cartShippingMeter.style.width = `${progress}%`;
   }
 
   if (elements.cartShippingText) {
-    if (subtotal >= threshold) {
+    if (hasUnpricedItems) {
+      elements.cartShippingText.textContent = 'Precio final y envío se confirmarán al continuar tu compra.';
+    } else if (subtotal >= threshold) {
       elements.cartShippingText.innerHTML = `¡<strong>Envío exprés gratis</strong> desbloqueado!`;
     } else {
       const remaining = threshold - subtotal;
-      elements.cartShippingText.innerHTML = `Añade <strong>$${remaining.toFixed(2)}</strong> más para obtener envío gratis.`;
+      elements.cartShippingText.innerHTML = `Añade <strong>${formatCOP(remaining)}</strong> más para obtener envío gratis.`;
     }
   }
 }
@@ -719,7 +801,7 @@ function handleSearch(query) {
         p.title.toLowerCase().includes(query) ||
         p.author.toLowerCase().includes(query) ||
         p.categoryName.toLowerCase().includes(query) ||
-        p.publisher.toLowerCase().includes(query)
+        p.publisher?.toLowerCase().includes(query)
       );
 
   if (matches.length === 0) {
@@ -739,7 +821,7 @@ function handleSearch(query) {
         <div style="font-size: 0.78rem; color: var(--color-turquoise);">${p.author} · ${p.categoryName}</div>
       </div>
       <div style="font-family: var(--font-h1); font-size: 1.15rem; font-weight: 700; color: var(--color-navy);">
-        $${p.price.toFixed(2)}
+        ${p.price === null ? 'Consultar' : formatCOP(p.price)}
       </div>
     </div>
   `).join('');

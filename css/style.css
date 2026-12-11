@@ -4,7 +4,6 @@
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Merriweather+Sans:wght@300;400;500;600;700&display=swap');
-@import "tailwindcss";
 /* --- Brand Identity System --- */
 :root {
   /* Official Color Palette */
@@ -278,6 +277,37 @@ button {
   border-color: var(--color-gold-hover);
   box-shadow: 0 6px 20px rgba(233, 189, 87, 0.35);
   transform: translateY(-2px);
+}
+
+.cta-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background-color: #0B6B45;
+  border: 1px solid #0B6B45;
+  color: #FFFFFF;
+}
+
+.cta-whatsapp:hover {
+  background-color: #075A39;
+  border-color: #075A39;
+  box-shadow: 0 6px 20px rgba(7, 90, 57, 0.28);
+}
+
+.cta-whatsapp:hover svg {
+  transform: none;
+}
+
+.cta-whatsapp:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.whatsapp-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
 }
 
 /* Editorial Underline Animated Link */
@@ -907,6 +937,8 @@ button {
 .book-card-image-wrap {
   position: relative;
   background-color: #F5EFE3;
+  perspective: 1000px;
+  perspective-origin: center;
   padding: 1.75rem 1.75rem 1rem 1.75rem;
   display: flex;
   align-items: center;
@@ -945,9 +977,14 @@ button {
   position: relative;
   width: 165px;
   height: 235px;
+  --book-tilt-x: 0deg;
+  --book-tilt-y: 0deg;
+  --book-scale: 1;
   border-radius: 2px 4px 4px 2px;
   box-shadow: 4px 8px 24px rgba(0, 25, 68, 0.22);
-  transition: transform var(--transition-normal);
+  transform: perspective(1000px) rotateX(var(--book-tilt-x)) rotateY(calc(var(--book-tilt-y) - 4deg)) scale(var(--book-scale));
+  transform-style: preserve-3d;
+  transition: transform 320ms var(--ease-editorial);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -963,15 +1000,16 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-slow);
+  transform: translateZ(5px);
+  transition: transform 320ms var(--ease-editorial);
 }
 
 .book-card:hover .book-cover-mockup {
-  transform: scale(1.04) rotate(-0.5deg);
+  --book-scale: 1.04;
 }
 
 .book-card:hover .book-cover-mockup img {
-  transform: scale(1.05);
+  transform: translateZ(9px) scale(1.04);
 }
 
 /* Realistic Spine Shadow */
@@ -1099,6 +1137,52 @@ button {
 
 .category-tabs-bar::-webkit-scrollbar {
   display: none;
+}
+
+.catalog-filter-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.catalog-filter-controls .category-tabs-bar {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.catalog-search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 520px;
+  height: 48px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  background: var(--color-bone-surface);
+  color: var(--color-turquoise);
+}
+
+.catalog-search-field:focus-within {
+  border-color: var(--color-turquoise);
+  box-shadow: 0 0 0 3px rgba(7, 86, 106, 0.08);
+}
+
+.catalog-search-field input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-navy);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.catalog-search-field input::placeholder {
+  color: #8fa0b5;
 }
 
 .category-tab-btn {
@@ -1569,16 +1653,71 @@ button {
   width: 100%;
   max-width: 280px;
   height: 400px;
+  --book-tilt-x: 0deg;
+  --book-tilt-y: 0deg;
+  --book-scale: 1;
   border-radius: 3px 5px 5px 3px;
   box-shadow: var(--shadow-book);
   overflow: hidden;
   position: relative;
+  transform: perspective(1200px) rotateX(var(--book-tilt-x)) rotateY(calc(var(--book-tilt-y) - 4deg)) scale(var(--book-scale));
+  transform-style: preserve-3d;
+  transition: transform 360ms var(--ease-editorial);
 }
 
 .modal-cover-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: translateZ(6px);
+  transition: transform 360ms var(--ease-editorial);
+}
+
+.modal-cover-frame:hover {
+  --book-scale: 1.02;
+}
+
+.modal-cover-frame:hover img {
+  transform: translateZ(10px) scale(1.015);
+}
+
+.modal-book-description {
+  margin-bottom: 1.25rem;
+  color: #1e3557;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.modal-book-quote {
+  margin: 0 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-gold);
+  color: var(--color-turquoise);
+  font-family: var(--font-h2);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.modal-price-note,
+.modal-shipping-note {
+  color: #5a708a;
+  font-size: 0.78rem;
+}
+
+.modal-price-note {
+  margin: 1.5rem 0 2rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--color-gold);
+  background-color: var(--color-bone-surface);
+}
+
+.modal-shipping-note {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-gold);
+  background-color: var(--color-bone-surface);
+  color: var(--color-navy);
+  font-family: var(--font-ui);
 }
 
 .modal-info-panel {
@@ -1671,6 +1810,30 @@ button {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 2rem 1.5rem;
+  }
+
+  .modal-gallery {
+    position: static;
+  }
+
+  .modal-info-panel {
+    min-width: 0;
+  }
+
+  .modal-quantity-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .modal-quantity-row .quantity-stepper {
+    align-self: flex-start;
+  }
+
+  .modal-quantity-row > .cta-primary {
+    flex: none;
+    width: 100%;
+    min-width: 0;
   }
 }
 
@@ -3549,6 +3712,10 @@ section[id] {
 /* Login page */
 .login-page {
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 18% 82%, rgba(76, 151, 145, 0.12), transparent 38%),
+    radial-gradient(ellipse at 82% 18%, rgba(199, 157, 83, 0.13), transparent 34%),
+    var(--color-bone);
 }
 
 .login-nav {
@@ -3574,6 +3741,18 @@ section[id] {
   display: grid;
   place-items: center;
   padding: 7rem 1.25rem 3rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.login-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .login-card {
@@ -3652,5 +3831,9 @@ section[id] {
 @media (max-width: 768px) {
   .login-nav {
     height: 70px;
+  }
+
+  .login-main {
+    padding: 6rem 1rem 2rem;
   }
 }
