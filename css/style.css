@@ -1080,26 +1080,6 @@ button {
   border-top: 1px solid var(--border-subtle);
 }
 
-.book-card-price-group {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.book-card-price {
-  font-family: var(--font-h1);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--color-navy);
-}
-
-.book-card-original-price {
-  font-size: 0.825rem;
-  color: #94a3b8;
-  text-decoration: line-through;
-}
-
 /* Quick Add to Bag on Card */
 .btn-card-add {
   display: inline-flex;
@@ -1740,23 +1720,6 @@ button {
   margin-bottom: 1.25rem;
 }
 
-.modal-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-.modal-price {
-  font-family: var(--font-h1);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-navy);
-}
-
 .modal-specs-table {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1930,41 +1893,10 @@ button {
   margin-top: 2px;
 }
 
-.cart-item-price {
-  font-family: var(--font-h1);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-navy);
-  margin-top: 4px;
-}
-
 .cart-footer {
   padding: 2rem;
   border-top: 1px solid var(--border-subtle);
   background-color: var(--color-bone-surface);
-}
-
-.cart-subtotal-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
-}
-
-.cart-subtotal-label {
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-turquoise);
-  font-weight: 600;
-}
-
-.cart-subtotal-val {
-  font-family: var(--font-h1);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--color-navy);
 }
 
 /* Free Shipping Meter */
@@ -3820,6 +3752,33 @@ section[id] {
   background-color: var(--color-bone);
   border-left: 3px solid var(--color-gold);
   font-size: 0.8rem;
+}
+
+.login-mode-toggle {
+  display: block;
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-turquoise);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.login-mode-toggle:hover {
+  color: var(--color-terracotta);
+}
+
+.login-account {
+  margin-top: 1.5rem;
+  color: #53647a;
+  font-size: 0.9rem;
+}
+
+.login-account p {
+  overflow-wrap: anywhere;
 }
 
 .login-home-link {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Inicia sesión en HISTORELA." />
+    <meta name="description" content="Inicia sesión o crea una cuenta en HISTORELA." />
     <title>Iniciar sesión | HISTORELA</title>
     <link rel="stylesheet" href="./css/style.css" />
   </head>
@@ -23,23 +23,31 @@
     <main class="login-main">
       <canvas class="login-particles" id="login-particles" aria-hidden="true"></canvas>
       <section class="login-card" aria-labelledby="login-title">
-        <span class="section-kicker">Libreria Historela </span>
+        <span class="section-kicker">Librería Historela</span>
         <h1 id="login-title">Qué gusto <em>verte.</em></h1>
-        <p class="login-intro">Inicia sesión para continuar con tu experiencia en Libreria HISTORELA.</p>
+        <p class="login-intro" id="login-intro">Inicia sesión para continuar con tu experiencia en HISTORELA.</p>
 
         <form class="login-form" id="login-form">
+          <div id="login-name-field" hidden>
+            <label for="login-name">Nombre</label>
+            <input id="login-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="80" />
+          </div>
+
           <label for="login-email">Correo electrónico</label>
-          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required />
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="254" required />
 
           <label for="login-password">Contraseña</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" required />
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Escribe tu contraseña" minlength="8" maxlength="128" required />
 
-          <button class="cta-btn cta-primary login-submit" type="submit">Iniciar sesión</button>
-          <p class="login-notice" id="login-notice" role="status" hidden>
-            El acceso de usuarios aún no está habilitado. La autenticación debe conectarse para poder iniciar sesión.
-          </p>
+          <button class="cta-btn cta-primary login-submit" id="login-submit" type="submit">Iniciar sesión</button>
+          <p class="login-notice" id="login-notice" role="alert" hidden></p>
         </form>
 
+        <button class="login-mode-toggle" id="login-mode-toggle" type="button">¿Primera vez aquí? Crea una cuenta</button>
+        <div class="login-account" id="login-account" hidden>
+          <p id="login-account-message"></p>
+          <button class="cta-btn cta-secondary login-submit" id="login-logout" type="button">Cerrar sesión</button>
+        </div>
         <a class="login-home-link" href="./index.html#home">Seguir explorando la librería</a>
       </section>
     </main>
@@ -142,10 +150,141 @@
         startAnimation();
       })();
 
-      document.getElementById('login-form').addEventListener('submit', event => {
-        event.preventDefault();
-        document.getElementById('login-notice').hidden = false;
-      });
+      (() => {
+        const form = document.getElementById('login-form');
+        const nameField = document.getElementById('login-name-field');
+        const nameInput = document.getElementById('login-name');
+        const emailInput = document.getElementById('login-email');
+        const passwordInput = document.getElementById('login-password');
+        const submitButton = document.getElementById('login-submit');
+        const modeToggle = document.getElementById('login-mode-toggle');
+        const notice = document.getElementById('login-notice');
+        const intro = document.getElementById('login-intro');
+        const account = document.getElementById('login-account');
+        const accountMessage = document.getElementById('login-account-message');
+        const apiOrigin = ['5500', '5501'].includes(window.location.port)
+          ? `${window.location.protocol}//${window.location.hostname}:3000`
+          : '';
+        let isRegistering = false;
+
+        function showNotice(message) {
+          notice.textContent = message;
+          notice.hidden = false;
+        }
+
+        function setMode(registering) {
+          isRegistering = registering;
+          nameField.hidden = !registering;
+          nameInput.required = registering;
+          nameInput.disabled = !registering;
+          nameInput.autocomplete = registering ? 'name' : 'off';
+          passwordInput.autocomplete = registering ? 'new-password' : 'current-password';
+          passwordInput.minLength = registering ? 8 : 1;
+          intro.textContent = registering
+            ? 'Crea tu cuenta para guardar tus datos y disfrutar de HISTORELA.'
+            : 'Inicia sesión para continuar con tu experiencia en HISTORELA.';
+          document.getElementById('login-title').innerHTML = registering
+            ? 'Una nueva <em>historia.</em>'
+            : 'Qué gusto <em>verte.</em>';
+          submitButton.textContent = registering ? 'Crear cuenta' : 'Iniciar sesión';
+          modeToggle.textContent = registering
+            ? '¿Ya tienes una cuenta? Inicia sesión'
+            : '¿Primera vez aquí? Crea una cuenta';
+          notice.hidden = true;
+        }
+
+        function showAccount(user) {
+          form.hidden = true;
+          modeToggle.hidden = true;
+          account.hidden = false;
+          accountMessage.textContent = `Sesión iniciada como ${user.name} (${user.email}).`;
+        }
+
+        async function request(url, options) {
+          let response;
+          try {
+            response = await fetch(`${apiOrigin}${url}`, {
+              ...options,
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json', ...options?.headers }
+            });
+          } catch {
+            throw new Error(
+              `No se pudo conectar al servicio de acceso en ${apiOrigin || window.location.origin}. Ejecuta "npm run dev" e inténtalo de nuevo.`
+            );
+          }
+
+          const contentType = response.headers.get('content-type') || '';
+          if (!contentType.toLowerCase().includes('application/json')) {
+            throw new Error(
+              `El servicio de acceso respondió sin JSON (HTTP ${response.status}). Verifica que "npm run dev" esté activo.`
+            );
+          }
+
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            throw new Error(
+              `El servidor devolvió una respuesta JSON incompleta (HTTP ${response.status}). Inténtalo de nuevo.`
+            );
+          }
+          if (!response.ok) throw new Error(result.error || 'No se pudo completar la solicitud.');
+          return result;
+        }
+
+        modeToggle.addEventListener('click', () => setMode(!isRegistering));
+
+        form.addEventListener('submit', async event => {
+          event.preventDefault();
+          notice.hidden = true;
+          submitButton.disabled = true;
+          try {
+            const registering = isRegistering;
+            await request(
+              registering ? '/api/auth/register' : '/api/auth/login',
+              {
+                method: 'POST',
+                body: JSON.stringify({
+                  name: nameInput.value.trim(),
+                  email: emailInput.value.trim(),
+                  password: passwordInput.value
+                })
+              }
+            );
+            if (registering) {
+              setMode(false);
+              passwordInput.value = '';
+              showNotice('Cuenta creada correctamente. Ahora inicia sesión con tu correo y contraseña.');
+              return;
+            }
+            window.location.assign('./index.html');
+          } catch (error) {
+            showNotice(error.message || 'No se pudo conectar con el servidor. Inténtalo de nuevo.');
+          } finally {
+            submitButton.disabled = false;
+          }
+        });
+
+        document.getElementById('login-logout').addEventListener('click', async () => {
+          try {
+            await request('/api/auth/logout', { method: 'POST' });
+            account.hidden = true;
+            form.hidden = false;
+            modeToggle.hidden = false;
+            passwordInput.value = '';
+            setMode(false);
+          } catch (error) {
+            showNotice(error.message || 'No se pudo cerrar la sesión.');
+          }
+        });
+
+        request('/api/auth/me', { method: 'GET' })
+          .then(result => {
+            if (result.user) showAccount(result.user);
+          })
+          .catch(error => showNotice(error.message || 'No se pudo comprobar la sesión.'));
+      })();
     </script>
   </body>
 </html>

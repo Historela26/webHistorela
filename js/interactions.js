@@ -6,11 +6,7 @@
 import { PRODUCTS, CATEGORIES, BRAND_VALUES } from './products.js';
 
 const WHATSAPP_PHONE = '573223610372';
-const formatCOP = value => new Intl.NumberFormat('es-CO', {
-  style: 'currency',
-  currency: 'COP',
-  maximumFractionDigits: 0
-}).format(value);
+const FREE_SHIPPING_THRESHOLD = 100000;
 
 // Application State
 export const state = {
@@ -80,7 +76,6 @@ function cacheElements() {
     cartDrawerBackdrop: document.getElementById('cart-drawer-backdrop'),
     cartCloseBtn: document.getElementById('cart-close-btn'),
     cartItemsList: document.getElementById('cart-items-list'),
-    cartSubtotal: document.getElementById('cart-subtotal'),
     cartShippingMeter: document.getElementById('shipping-meter-fill'),
     cartShippingText: document.getElementById('shipping-meter-text'),
     cartCheckoutBtn: document.getElementById('cart-checkout-btn'),
@@ -226,11 +221,7 @@ export function renderTrendingBooks() {
         <h4 class="book-card-title" onclick="window.historela.openProductModal('${product.id}')">${product.title}</h4>
         <div class="book-card-author">De ${product.author}</div>
         <div class="book-card-footer">
-          <div class="book-card-price-group">
-            <span class="book-card-price">${product.price === null ? 'Consultar' : formatCOP(product.price)}</span>
-            ${product.originalPrice ? `<span class="book-card-original-price">${formatCOP(product.originalPrice)}</span>` : ''}
-          </div>
-          ${product.price === null ? '' : `<button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
+          ${product.price === null ? '' : `<button class="btn-card-add" title="AGREGAR A LA BOLSA" aria-label="AGREGAR A LA BOLSA: ${product.title}" onclick="window.historela.addToCart('${product.id}')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -370,15 +361,11 @@ export function renderCatalogBooks() {
         <h4 class="book-card-title" onclick="window.historela.openProductModal('${product.id}')">${product.title}</h4>
         <div class="book-card-author">De ${product.author}</div>
         <div class="book-card-footer">
-          <div class="book-card-price-group">
-            <span class="book-card-price">${product.price === null ? 'Consultar' : formatCOP(product.price)}</span>
-            ${product.originalPrice ? `<span class="book-card-original-price">${formatCOP(product.originalPrice)}</span>` : ''}
-          </div>
           <div style="display: flex; gap: 0.5rem;">
             <button class="cta-btn cta-secondary" style="padding: 0.5rem 0.85rem; font-size: 0.75rem;" onclick="window.historela.openProductModal('${product.id}')">
               Ver detalles
             </button>
-            ${product.price === null ? '' : `<button class="btn-card-add" title="Añadir a la bolsa" aria-label="Añadir ${product.title} a la bolsa" onclick="window.historela.addToCart('${product.id}')">
+            ${product.price === null ? '' : `<button class="btn-card-add" title="AGREGAR A LA BOLSA" aria-label="AGREGAR A LA BOLSA: ${product.title}" onclick="window.historela.addToCart('${product.id}')">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -444,7 +431,7 @@ function calculateQuizRecommendation() {
           ${match.synopsis || `Portada seleccionada de ${match.author}. Consulta los detalles de esta edición en HISTORELA.`}
         </p>
         <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-          ${match.price === null ? '<span>Consultar precio en tienda</span>' : `<button class="cta-btn cta-gold" onclick="window.historela.addToCart('${match.id}')">Añadir a la bolsa · ${formatCOP(match.price)}</button>`}
+          ${match.price === null ? '<span>Consultar disponibilidad</span>' : `<button class="cta-btn cta-gold" onclick="window.historela.addToCart('${match.id}')">AGREGAR A LA BOLSA</button>`}
           <button class="cta-btn cta-secondary" style="border-color: rgba(250,245,234,0.4); color: var(--color-bone);" onclick="window.historela.openProductModal('${match.id}')">
             Ver portada
           </button>
@@ -479,11 +466,6 @@ export function openProductModal(productId) {
   if (!product || !elements.productModalDialog) return;
 
   state.modalProduct = product;
-  const isPriced = typeof product.price === 'number';
-  const priceLabel = isPriced ? formatCOP(product.price) : 'Consultar en tienda';
-  const originalPrice = product.originalPrice
-    ? `<span class="book-card-original-price" style="font-size: 1.1rem;">${formatCOP(product.originalPrice)}</span>`
-    : '';
   const details = product.synopsis
     || 'Una invitación a descubrir esta obra y las ideas que la hacen perdurar.';
   const quote = product.quote
@@ -511,7 +493,7 @@ export function openProductModal(productId) {
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
-          <span>Agregar a la bolsa</span>
+          <span>AGREGAR A LA BOLSA</span>
         </button>
       </div>`;
 
@@ -532,18 +514,13 @@ export function openProductModal(productId) {
         <span class="metadata-tag gold">${product.categoryName}</span>
         <h2 class="modal-title">${product.title}</h2>
         <div class="modal-author">Por ${product.author}</div>
-        
-        <div class="modal-price-row">
-          <span class="modal-price">${priceLabel}</span>
-          ${originalPrice}
-        </div>
 
         <p class="modal-book-description">${details}</p>
         ${quote}
         ${specs}
         ${purchaseControls}
 
-        <div class="modal-shipping-note">Envío gratis a partir de ${formatCOP(100000)}</div>
+        <div class="modal-shipping-note">Envío gratis en pedidos desde $${new Intl.NumberFormat('es-CO').format(FREE_SHIPPING_THRESHOLD)} COP.</div>
       </div>
     </div>
   `;
@@ -617,10 +594,8 @@ export function continueCartPurchaseViaWhatsApp() {
     'Hola, me gustaría realizar mi compra con estos productos:',
     '',
     ...cartDetails.map(({ product, quantity }) =>
-      `- ${product.title} (cantidad: ${quantity}) — ${formatCOP(product.price * quantity)}`
+      `- ${product.title} (cantidad: ${quantity})`
     ),
-    '',
-    `Subtotal: ${formatCOP(cartDetails.reduce((total, { product, quantity }) => total + (product.price * quantity), 0))}`
   ];
 
   openWhatsAppChat(lines.join('\n'));
@@ -715,7 +690,6 @@ export function updateCartUI() {
             <div>
               <h5 class="cart-item-title">${product.title}</h5>
               <div class="cart-item-author">${product.author}</div>
-              <div class="cart-item-price">${hasPrice ? formatCOP(itemTotal) : 'Consultar'}</div>
               <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
                 <div class="quantity-stepper" style="transform: scale(0.85); transform-origin: left center;">
                   <button onclick="window.historela.updateCartQuantity('${product.id}', -1)">−</button>
@@ -736,12 +710,7 @@ export function updateCartUI() {
     }
   }
 
-  if (elements.cartSubtotal) {
-    elements.cartSubtotal.textContent = hasUnpricedItems ? 'Por consultar' : formatCOP(subtotal);
-  }
-
-  // Free shipping meter (Threshold: COP 100.000)
-  const threshold = 100000;
+  const threshold = FREE_SHIPPING_THRESHOLD;
   const progress = hasUnpricedItems ? 0 : Math.min(100, (subtotal / threshold) * 100);
 
   if (elements.cartShippingMeter) {
@@ -750,12 +719,11 @@ export function updateCartUI() {
 
   if (elements.cartShippingText) {
     if (hasUnpricedItems) {
-      elements.cartShippingText.textContent = 'Precio final y envío se confirmarán al continuar tu compra.';
+      elements.cartShippingText.textContent = 'El envío se confirmará al continuar tu compra.';
     } else if (subtotal >= threshold) {
       elements.cartShippingText.innerHTML = `¡<strong>Envío exprés gratis</strong> desbloqueado!`;
     } else {
-      const remaining = threshold - subtotal;
-      elements.cartShippingText.innerHTML = `Añade <strong>${formatCOP(remaining)}</strong> más para obtener envío gratis.`;
+      elements.cartShippingText.innerHTML = 'Sigue agregando productos para desbloquear el envío gratis.';
     }
   }
 }
@@ -819,9 +787,6 @@ function handleSearch(query) {
       <div style="flex-grow: 1;">
         <h6 style="font-family: var(--font-h1); font-size: 1.1rem; color: var(--color-navy); margin-bottom: 2px;">${p.title}</h6>
         <div style="font-size: 0.78rem; color: var(--color-turquoise);">${p.author} · ${p.categoryName}</div>
-      </div>
-      <div style="font-family: var(--font-h1); font-size: 1.15rem; font-weight: 700; color: var(--color-navy);">
-        ${p.price === null ? 'Consultar' : formatCOP(p.price)}
       </div>
     </div>
   `).join('');
